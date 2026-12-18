@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - NEXT_PUBLIC_APP_URL=https://copilot.acme.dev
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - LEGACY_SENDGRID_API_KEY=${LEGACY_SENDGRID_API_KEY}

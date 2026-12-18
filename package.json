@@ -1,0 +1,63 @@
+{
+  "name": "env-gaze",
+  "version": "1.0.0",
+  "description": "Zero-dependency AST secret-leak tracer & full-stack environment config drift scanner with an Eldritch WebGL Outbreak Canvas.",
+  "keywords": [
+    "env",
+    "dotenv",
+    "nextjs",
+    "vite",
+    "typescript",
+    "security",
+    "secret-leak",
+    "ast",
+    "turborepo",
+    "docker",
+    "github-actions",
+    "zod",
+    "visualizer",
+    "cli"
+  ],
+  "license": "MIT",
+  "homepage": "https://beibeifen.github.io/env-gaze/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/beibeifen/env-gaze.git"
+  },
+  "bugs": {
+    "url": "https://github.com/beibeifen/env-gaze/issues"
+  },
+  "type": "module",
+  "bin": {
+    "env-gaze": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node dist/cli.js fixtures/nextjs-ai-saas",
+    "preview": "node scripts/preview-docs.mjs",
+    "self-check": "node dist/cli.js . --ignore fixtures --strict"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

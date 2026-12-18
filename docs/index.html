@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>env-gaze — Eldritch AST Secret-Leak Tracer & Full-Stack Env Drift Gaze</title>
+  <meta name="description" content="Zero-dependency AST client-bundle secret leak tracer, full-stack .env / Docker / GitHub Actions / Turborepo drift scanner, Zod schema generator, and Eldritch WebGL Outbreak Canvas." />
+  <style>:root {
+  color-scheme: dark;
+  --ink-void: #060809;
+  --ledger-bg: rgba(11, 13, 14, 0.95);
+  --ledger-elevated: rgba(19, 22, 24, 0.92);
+  --ledger-code: #07090a;
+  --brass-border: rgba(156, 124, 76, 0.26);
+  --brass-strong: rgba(196, 158, 98, 0.55);
+  --parchment-ink: #dfd5c3;
+  --parchment-dim: #9a9182;
+  --parchment-muted: #666055;
+  --carmine: #b84239;
+  --carmine-soft: rgba(168, 52, 44, 0.18);
+  --verdigris: #6d9a88;
+  --verdigris-soft: rgba(92, 138, 120, 0.18);
+  --ochre: #c8964e;
+  --ochre-soft: rgba(196, 146, 72, 0.18);
+  --font-serif: 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'Noto Serif SC', SimSun, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 124, 76, 0.28) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(156, 124, 76, 0.28);
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 158, 98, 0.52);
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ink-void);
+  color: var(--parchment-ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Full-Bleed 100vw x 100vh Dual-Canvas Horror Stage */
+.painting-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #050203;
+}
+
+#flesh-webgl-canvas,
+#eldritch-foreground-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#flesh-webgl-canvas {
+  z-index: 1;
+}
+
+#eldritch-foreground-canvas {
+  z-index: 2;
+}
+
+/* Subtle Top-Right Faded Gallery Whispers (nearly invisible at first glance!) */
+.subtle-corner-controls {
+  position: fixed;
+  top: 20px;
+  right: 26px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0.36;
+  transition: opacity 0.35s ease;
+}
+
+.subtle-corner-controls:hover {
+  opacity: 0.96;
+}
+
+.whisper-link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--parchment-ink);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 2px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.whisper-link:hover {
+  color: #f3e7cf;
+  border-bottom-color: var(--ochre);
+}
+
+/* Bottom-Left Museum Copperplate Inscription (Zero card borders, pure gallery placard!) */
+.museum-placard {
+  position: fixed;
+  left: 30px;
+  bottom: 24px;
+  z-index: 20;
+  max-width: 580px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98), 0 0 24px rgba(0, 0, 0, 0.9);
+}
+
+.placard-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(226, 212, 186, 0.88);
+}
+
+.placard-state {
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: rgba(198, 184, 160, 0.78);
+}
+
+.placard-chronicle {
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-style: italic;
+  color: #d8ab66;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+
+/* Bottom-Right Tarnished Bronze Astrolabe Seal (Diegetic Grimoire Trigger) */
+.astrolabe-seal-trigger {
+  position: fixed;
+  right: 28px;
+  bottom: 22px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.astrolabe-seal-label {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: rgba(218, 198, 164, 0.62);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.astrolabe-seal-trigger:hover .astrolabe-seal-label {
+  color: #f3e4c6;
+  transform: translateX(-3px);
+}
+
+.astrolabe-disc {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.92), 0 0 18px rgba(180, 138, 74, 0.22);
+  border: 1px solid rgba(168, 132, 76, 0.42);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.astrolabe-seal-trigger:hover .astrolabe-disc {
+  transform: rotate(22deg) scale(1.06);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.95), 0 0 26px rgba(212, 168, 87, 0.42);
+}
+
+.astrolabe-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Diegetic Copperplate Hover Callout inside Painting */
+.painting-whisper {
+  position: fixed;
+  z-index: 35;
+  max-width: 370px;
+  padding: 10px 14px;
+  background: rgba(8, 10, 11, 0.90);
+  backdrop-filter: blur(8px);
+  border-left: 2px solid var(--ochre);
+  border-top: 1px solid rgba(156, 124, 76, 0.2);
+  border-right: 1px solid rgba(156, 124, 76, 0.2);
+  border-bottom: 1px solid rgba(156, 124, 76, 0.2);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.whisper-title {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e8cfa1;
+  word-break: break-all;
+}
+
+.whisper-detail {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--parchment-dim);
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.whisper-hint {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-style: italic;
+  color: #c8964e;
+}
+
+/* ==========================================================================
+   MISKATONIC CODE GRIMOIRE DRAWER (Slides from right only when summoned!)
+   ========================================================================== */
+.grimoire-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(600px, 94vw);
+  z-index: 60;
+  background: var(--ledger-bg);
+  backdrop-filter: blur(18px);
+  border-left: 1px solid var(--brass-border);
+  box-shadow: -24px 0 65px rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(102%);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: text;
+}
+
+.grimoire-drawer.open {
+  transform: translateX(0);
+}
+
+.grimoire-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--brass-border);
+  background: rgba(6, 8, 9, 0.72);
+  gap: 10px;
+}
+
+.grimoire-title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e8d8b9;
+}
+
+.grimoire-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(156, 124, 76, 0.16);
+  background: rgba(14, 16, 18, 0.65);
+  flex-wrap: wrap;
+}
+
+.brass-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 3px;
+  border: 1px solid var(--brass-border);
+  background: rgba(20, 22, 24, 0.85);
+  color: var(--parchment-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.brass-btn:hover {
+  border-color: var(--brass-strong);
+  color: #f6ebd6;
+  background: rgba(34, 30, 24, 0.92);
+}
+
+.brass-btn.active {
+  border-color: var(--ochre);
+  background: rgba(196, 146, 72, 0.18);
+  color: #f3dfb9;
+}
+
+.brass-input {
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--brass-border);
+  background: var(--ledger-code);
+  color: var(--parchment-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+}
+
+.brass-input:focus {
+  border-color: var(--ochre);
+}
+
+.grimoire-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--brass-border);
+  background: rgba(8, 10, 11, 0.8);
+  padding: 0 16px;
+  gap: 4px;
+}
+
+.gtab-btn {
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--parchment-dim);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.gtab-btn:hover {
+  color: var(--parchment-ink);
+}
+
+.gtab-btn.active {
+  color: #ebd6ad;
+  border-bottom-color: var(--ochre);
+}
+
+.grimoire-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Source Editor inside Grimoire */
+.grimoire-editor-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  min-height: 0;
+}
+
+.grimoire-filelist {
+  border-right: 1px solid rgba(156, 124, 76, 0.18);
+  overflow-y: auto;
+  background: rgba(6, 8, 9, 0.6);
+}
+
+.gfile-item {
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--parchment-dim);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.gfile-item:hover {
+  background: rgba(196, 146, 72, 0.08);
+  color: var(--parchment-ink);
+}
+
+.gfile-item.active {
+  background: rgba(196, 146, 72, 0.14);
+  color: #ebd6ad;
+  border-left-color: var(--ochre);
+}
+
+.grimoire-textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  padding: 16px;
+  background: var(--ledger-code);
+  color: #ded6c6;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+/* Config Ledger Matrix Table inside Grimoire */
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.ledger-table th {
+  text-align: left;
+  padding: 9px 12px;
+  background: rgba(18, 20, 22, 0.9);
+  color: #c8b696;
+  font-weight: 600;
+  border-bottom: 1px solid var(--brass-border);
+  white-space: nowrap;
+}
+
+.ledger-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(156, 124, 76, 0.12);
+  white-space: nowrap;
+}
+
+.seal-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 2px;
+  font-size: 10.5px;
+}
+
+.seal-carmine {
+  background: var(--carmine-soft);
+  color: #e48e86;
+  border: 1px solid rgba(184, 66, 57, 0.45);
+}
+
+.seal-ochre {
+  background: var(--ochre-soft);
+  color: #e6be82;
+  border: 1px dashed rgba(200, 150, 78, 0.5);
+}
+
+.seal-verdigris {
+  background: var(--verdigris-soft);
+  color: #9ec7b5;
+  border: 1px solid rgba(109, 154, 136, 0.4);
+}
+
+.hidden {
+  display: none !important;
+}
+</style>
+  <!--__ENV_GAZE_BOOTSTRAP__-->
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">var ct=["NEXT_PUBLIC_","VITE_","PUBLIC_","REACT_APP_","EXPO_PUBLIC_","NUXT_PUBLIC_","ASTRO_PUBLIC_","STORYBOOK_"],ut=new Set(["NODE_ENV","CI","TZ","PWD","HOME","USER","PATH","SHELL","LANG","TERM","COLORTERM","NO_COLOR","FORCE_COLOR","VERCEL","VERCEL_ENV","VERCEL_URL","NEXT_RUNTIME","NEXT_PHASE","MODE","DEV","PROD","SSR","BASE_URL","npm_package_version","npm_lifecycle_event"]);function Ae(e){return ct.some(n=>e.startsWith(n))}function de(e){return ut.has(e)}function ue(e){return e.replace(/\\/g,"/").replace(/^\.\//,"").replace(/\/+/g,"/")}function xe(e){let n=Array.from(e),a=n.length,t=n.slice(),r=[],s=[0];for(let u=0;u<a;u++)e.charCodeAt(u)===10&&s.push(u+1);let o="code",i=-1,p=[],c=0;for(let u=0;u<a;u++){let l=e[u],_=u+1<a?e[u+1]:"";o==="code"?l==="/"&&_==="/"?(t[u]=" ",t[u+1]=" ",u++,o="line-comment"):l==="/"&&_==="*"?(t[u]=" ",t[u+1]=" ",u++,o="block-comment"):l==="'"?(o="single",i=u+1):l==='"'?(o="double",i=u+1):l==="`"?(o="template",i=u+1):l==="{"?c++:l==="}"&&(p.length>0&&c===p[p.length-1]?(p.pop(),o="template",i=u+1):c>0&&c--):o==="line-comment"?l===`
+`?o="code":l!=="\r"&&(t[u]=" "):o==="block-comment"?l==="*"&&_==="/"?(t[u]=" ",t[u+1]=" ",u++,o="code"):l!==`
+`&&l!=="\r"&&(t[u]=" "):o==="single"?l==="\\"?u++:(l==="'"||l===`
+`)&&(r.push([i,u]),o="code"):o==="double"?l==="\\"?u++:(l==='"'||l===`
+`)&&(r.push([i,u]),o="code"):o==="template"&&(l==="\\"?u++:l==="$"&&_==="{"?(r.push([i,u]),p.push(c),u++,o="code"):l==="`"&&(r.push([i,u]),o="code"))}return{cleanCode:t.join(""),stringRanges:r,lineOffsets:s}}function ge(e,n){let a=0,t=n.length-1;for(;a<=t;){let r=a+t>>1,[s,o]=n[r];if(e<s)t=r-1;else if(e>=o)a=r+1;else return!0}return!1}function Ce(e,n){let a=0,t=n.length-1;for(;a<=t;){let s=a+t>>1;n[s]<=e?a=s+1:t=s-1}let r=Math.max(0,t);return{line:r+1,column:e-n[r]+1}}function dt(e){let n=e.find(t=>t.path==="tsconfig.json"||t.path==="jsconfig.json"),a=[];if(n)try{let t=xe(n.content).cleanCode.replace(/,\s*([}\]])/g,"$1"),r=JSON.parse(t),s=r.compilerOptions?.baseUrl?ue(r.compilerOptions.baseUrl):"",o=r.compilerOptions?.paths??{};for(let[i,p]of Object.entries(o)){if(!Array.isArray(p)||p.length===0)continue;let c=i.endsWith("/*")?i.slice(0,-1):i,u=p.map(l=>{let _=l.endsWith("/*")?l.slice(0,-1):l,x=s&&s!=="."?`${s.replace(/\/$/,"")}/${_}`:_;return ue(x)});a.push({prefix:c,targets:u})}}catch{}return a.some(t=>t.prefix==="@/")||a.push({prefix:"@/",targets:["src/",""]}),a.some(t=>t.prefix==="~/")||a.push({prefix:"~/",targets:["src/",""]}),a}var pt=["",".ts",".tsx",".js",".jsx",".mjs",".cjs",".vue",".svelte","/index.ts","/index.tsx","/index.js","/index.jsx","/index.mjs"];function De(e,n,a,t){let r=[];if(n.startsWith("./")||n.startsWith("../")){let s=e.split("/");s.pop();for(let o of n.split("/"))o==="."||o===""||(o===".."?s.pop():s.push(o));r.push(s.join("/"))}else if(n.startsWith("/"))r.push(n.slice(1));else for(let s of t)if(n.startsWith(s.prefix)){let o=n.slice(s.prefix.length);for(let i of s.targets)r.push(ue(`${i}${o}`))}for(let s of r){let o=[s];if(s.endsWith(".js")){let i=s.slice(0,-3);o.push(`${i}.ts`,`${i}.tsx`)}else if(s.endsWith(".jsx")){let i=s.slice(0,-4);o.push(`${i}.tsx`,`${i}.ts`)}for(let i of o)for(let p of pt){let c=ue(`${i}${p}`);if(a.has(c))return c}}return null}function ft(e){let n=e.match(/\{([\s\S]*?)\}/);if(!n)return{isAllTypeOnly:!1,valueSymbols:["*"]};let a=n[1].split(",").map(s=>s.trim()).filter(Boolean);if(a.length===0)return{isAllTypeOnly:!0,valueSymbols:[]};let t=[];for(let s of a){if(/^type\s+[A-Za-z0-9_$]/.test(s))continue;let i=s.split(/\s+as\s+/)[0]?.trim();i&&t.push(i)}let r=e.slice(0,n.index).replace(/,/g,"").trim();return r&&!r.startsWith("type ")&&t.unshift("default"),{isAllTypeOnly:t.length===0,valueSymbols:t}}function mt(e,n,a,t,r){let{cleanCode:s,stringRanges:o,lineOffsets:i}=a,p=[],c=!1,u=/\b(import|export)\s+(?:(type)\s+)?(?:([\s\S]*?)\s+from\s+)?['"]([^'"]+)['"]/g,l;for(;(l=u.exec(s))!==null;){if(ge(l.index,o))continue;let x=l[1],A=!!l[2],S=(l[3]??"").trim(),I=l[4].trim();if(S.includes(";")||S.includes("import ")||S.includes("export ")||x==="export"&&!l[0].includes(" from "))continue;(I==="server-only"||I==="$env/static/private"||I==="$env/dynamic/private")&&(c=!0);let R=A,Z=[];if(!R)if(!S)Z=["(side-effect)"];else if(S.includes("{")){let h=ft(S);R=h.isAllTypeOnly,Z=h.valueSymbols}else S.startsWith("*")?Z=["*"]:Z=["default"];let{line:$}=Ce(l.index,i),V=De(e,I,t,r);p.push({from:e,to:V,rawSpecifier:I,line:$,snippet:(n[$-1]??"").trim(),isTypeOnly:R,isDynamic:!1,importedSymbols:Z})}let _=/\b(import|require)\s*\(\s*['"]([^'"]+)['"]\s*\)/g;for(;(l=_.exec(s))!==null;){if(ge(l.index,o))continue;let x=l[1],A=l[2].trim();A==="server-only"&&(c=!0);let{line:S}=Ce(l.index,i),I=De(e,A,t,r);p.push({from:e,to:I,rawSpecifier:A,line:S,snippet:(n[S-1]??"").trim(),isTypeOnly:!1,isDynamic:x==="import",importedSymbols:["*"]})}return{imports:p,hasServerOnlyGuard:c}}function we(e,n){let t=e.slice(n,n+120).match(/^\s*(?:\?\?|\|\|)\s*(?:['"`]([^'"`]*)['"`]|([0-9]+|true|false))/);return t?{hasFallback:!0,fallbackValue:t[1]??t[2]}:{hasFallback:!1}}function ht(e,n,a){let{cleanCode:t,stringRanges:r,lineOffsets:s}=a,o=[],i=new Set,p=(A,S,I,R,Z)=>{if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(A))return;let{line:$,column:V}=Ce(S,s),h=`${A}:${$}`;i.has(h)||(i.add(h),o.push({name:A,file:e,line:$,column:V,snippet:(n[$-1]??"").trim().slice(0,160),syntax:I,hasFallback:R,fallbackValue:Z,isPublicPrefix:Ae(A),isSystemBuiltin:de(A)}))},c,u=/\b(process\.env|import\.meta\.env|Bun\.env)\.([A-Za-z_][A-Za-z0-9_]*)\b/g;for(;(c=u.exec(t))!==null;){if(ge(c.index,r))continue;let A=c[1],S=c[2],I=A==="import.meta.env"?"import.meta.env":A==="Bun.env"?"Bun.env":"process.env",R=we(t,c.index+c[0].length);p(S,c.index,I,R.hasFallback,R.fallbackValue)}let l=/\b(process\.env|import\.meta\.env|Bun\.env)\[\s*['"]([A-Za-z_][A-Za-z0-9_]*)['"]\s*\]/g;for(;(c=l.exec(t))!==null;){if(ge(c.index,r))continue;let A=c[1],S=c[2],I=A==="import.meta.env"?"import.meta.env":A==="Bun.env"?"Bun.env":"process.env",R=we(t,c.index+c[0].length);p(S,c.index,I,R.hasFallback,R.fallbackValue)}let _=/(?:const|let|var)\s*\{([^}]+)\}\s*=\s*(process\.env|import\.meta\.env|Bun\.env)\b/g;for(;(c=_.exec(t))!==null;){if(ge(c.index,r))continue;let A=c[1],I=c[2]==="import.meta.env"?"import.meta.env-destructured":"process.env-destructured";for(let R of A.split(",")){let Z=R.trim();if(!Z||Z.startsWith("..."))continue;let $=Z.match(/^([A-Za-z_][A-Za-z0-9_]*)(?:\s*:\s*[A-Za-z_$][A-Za-z0-9_$]*)?(?:\s*=\s*(?:['"`]([^'"`]*)['"`]|([^\s,]+)))?/);if(!$)continue;let V=$[1],h=$[2]??$[3],b=c.index+c[0].indexOf(V);p(V,b>=c.index?b:c.index,I,h!==void 0,h)}}let x=/\bDeno\.env\.get\(\s*['"]([A-Za-z_][A-Za-z0-9_]*)['"]\s*\)/g;for(;(c=x.exec(t))!==null;){if(ge(c.index,r))continue;let A=we(t,c.index+c[0].length);p(c[1],c.index,"Deno.env",A.hasFallback,A.fallbackValue)}return o}function gt(e,n){let a=n.split(/\r?\n/),t=[],r=[{re:/\bos\.environ\[\s*['"]([A-Za-z_][A-Za-z0-9_]*)['"]\s*\]/g},{re:/\bos\.(?:environ\.get|getenv)\(\s*['"]([A-Za-z_][A-Za-z0-9_]*)['"](?:\s*,\s*(?:['"]([^'"]*)['"]|([^),\s]+)))?\s*\)/g}];return a.forEach((s,o)=>{let i=s.indexOf("#"),p=i>=0?s.slice(0,i):s;for(let{re:c}of r){c.lastIndex=0;let u;for(;(u=c.exec(p))!==null;){let l=u[1],_=u[2]??u[3];t.push({name:l,file:e,line:o+1,column:u.index+1,snippet:s.trim().slice(0,160),syntax:"python-os.environ",hasFallback:_!==void 0&&_!=="None",fallbackValue:_!=="None"?_:void 0,isPublicPrefix:Ae(l),isSystemBuiltin:de(l)})}}}),t}function vt(e){let a=e.slice(0,600).trimStart().match(/^['"](use client|use server)['"]\s*;?/);return a?a[1]:null}function bt(e,n){let a=e.some(c=>/^(?:next\.config\.(?:js|mjs|ts|cjs)|src\/app\/layout\.tsx|app\/layout\.tsx)$/.test(c.path)),t=e.find(c=>c.path==="package.json"),r=!1,s=!1;t&&(r=/"next"\s*:/.test(t.content),s=/"vite"\s*:/.test(t.content));let o=new Set;for(let c of e)if(c.path.endsWith("index.html")){let u=/<script\b[^>]*\bsrc=['"]([^'"]+)['"][^>]*>/gi,l;for(;(l=u.exec(c.content))!==null;){let _=ue(l[1]);n.has(_)&&o.add(_)}}let i=a||r,p=!i&&(s||o.size>0);return{isNextJs:i,isViteSpa:p,htmlClientEntries:o}}function Et(e,n,a,t){return n==="use client"?{boundary:"client",reason:'Has "use client" directive'}:a?{boundary:"server-guarded",reason:'Imports "server-only" guard'}:n==="use server"?{boundary:"server-guarded",reason:'Has "use server" directive'}:t.htmlClientEntries.has(e)?{boundary:"client",reason:"Browser HTML <script> entrypoint"}:/\.(?:vue|svelte)$/.test(e)?{boundary:"client",reason:"Frontend UI component"}:/(?:^|\/)(?:app\/api\/.*\/route|pages\/api\/.*|server\/.*|backend\/.*|scripts\/.*|prisma\/.*|drizzle\/.*|migrations\/.*)\.[A-Za-z]+$/.test(e)||/(?:^|\/)(?:middleware|instrumentation)\.(?:ts|js|mjs)$/.test(e)||/\.(?:config|setup)\.(?:ts|js|mjs|cjs)$/.test(e)||e.endsWith(".py")?{boundary:"server",reason:"Server route, script, or backend file"}:/(?:^|\/)pages\/(?!api\/|_document\.)[^/]+.*\.(?:tsx|jsx)$/.test(e)?{boundary:"client",reason:"Next.js Pages Router client bundle"}:t.isViteSpa&&/^(?:src\/)?(?:main|index|App)\.(?:tsx|jsx|ts|js)$/.test(e)?{boundary:"client",reason:"Vite SPA client entrypoint"}:{boundary:"shared",reason:"Shared / isomorphic module"}}var yt=/\.(?:ts|tsx|js|jsx|mjs|cjs|vue|svelte|py)$/;function ve(e){return!(!yt.test(e)||e.endsWith(".d.ts"))}function Ve(e){let n=e.filter(o=>ve(o.path)),a=new Set(n.map(o=>o.path)),t=dt(e),r=bt(e,a),s=[];for(let o of n){if(o.path.endsWith(".py")){let I=gt(o.path,o.content);s.push({path:o.path,boundary:"server",boundaryReason:"Python backend module",hasServerOnlyGuard:!1,envRefs:I,imports:[]});continue}let i=o.content;(o.path.endsWith(".vue")||o.path.endsWith(".svelte"))&&(i=St(o.content));let p=o.content.split(/\r?\n/),c=xe(i),u=vt(c.cleanCode),{imports:l,hasServerOnlyGuard:_}=mt(o.path,p,c,a,t),x=ht(o.path,p,c),{boundary:A,reason:S}=Et(o.path,u,_,r);s.push({path:o.path,boundary:A,boundaryReason:S,hasServerOnlyGuard:_,envRefs:x,imports:l})}return s}function St(e){let n=Array.from(e).map(r=>r===`
+`||r==="\r"?r:" "),a=/<script\b[^>]*>([\s\S]*?)<\/script>/gi,t;for(;(t=a.exec(e))!==null;){let r=t.index+t[0].indexOf(">")+1,s=t[1];for(let o=0;o<s.length;o++)n[r+o]=s[o]}return n.join("")}var xt=[/^$/,/^your[_-]/i,/[_-]here$/i,/^replace[_-]/i,/^changeme$/i,/^todo$/i,/^xxx+$/i,/^<[^>]+>$/,/^\$\{[^}]+\}$/,/^example/i,/^placeholder/i,/^dummy/i,/^test[_-]?(?:key|secret|token)?$/i,/^sk-\.\.\./i,/^\*+$/],Tt=["sk-proj-","sk-live-","sk-demo-","sk_demo_","sk-ant-","sk-","rk_live_","whsec_","ghp_","gho_","github_pat_","glpat-","xoxb-","xoxp-","AKIA","ASIA","AIzaSy","eyJhbGci","SG.","re_"];function pe(e){return/^(?:NEXT_PUBLIC_|VITE_|PUBLIC_|REACT_APP_|EXPO_PUBLIC_|NUXT_PUBLIC_)/.test(e)?/(?:SECRET|PRIVATE|PASSWORD|PASSWD|DATABASE_URL|DB_URL|SERVICE_ROLE|ADMIN_TOKEN|WEBHOOK_SECRET|OPENAI_API_KEY|ANTHROPIC_API_KEY)/i.test(e):/(?:KEY|SECRET|TOKEN|PASSWORD|PASSWD|PWD|AUTH|PRIVATE|CREDENTIAL|DATABASE_URL|DB_URL|REDIS_URL|MONGO_URI|WEBHOOK|DSN|SIGNING|CERT|SALT)/i.test(e)}function At(e){if(!e)return 0;let n=new Map;for(let t of e)n.set(t,(n.get(t)??0)+1);let a=0;for(let t of n.values()){let r=t/e.length;a-=r*Math.log2(r)}return a}function fe(e,n){let a=n.trim();if(!a)return{hasValue:!1,isPlaceholder:!0,looksLikeLiveSecret:!1,maskedPreview:"(empty)"};if(xt.some(c=>c.test(a)))return{hasValue:!0,isPlaceholder:!0,looksLikeLiveSecret:!1,maskedPreview:a.length>24?`${a.slice(0,21)}...`:a};let r=Tt.find(c=>a.startsWith(c)),s=a.length>=20&&!/^https?:\/\/localhost/i.test(a)&&At(a)>=3.7&&pe(e),o=/^(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis(?:s)?):\/\/[^:]+:[^@]+@(?!localhost|127\.0\.0\.1)/i.test(a),i=!!r||s||o,p;return i||pe(e)?p=`${r||a.slice(0,Math.min(3,a.length))}\u2022\u2022\u2022\u2022\u2022\u2022 (len:${a.length})`:p=a.length>28?`${a.slice(0,25)}...`:a,{hasValue:!0,isPlaceholder:!1,looksLikeLiveSecret:i,maskedPreview:p}}function Ge(e){let n=e.split("/").pop()??e;return/^\.env\.(?:example|sample|template|defaults|dist)$/i.test(n)}function _t(e){let n=e.split("/").pop()??e;return Ge(n)?!1:/^\.env(?:\.[A-Za-z0-9_-]+)?$/.test(n)}function ze(e,n){let a=[],t=e.content.split(/\r?\n/);for(let r=0;r<t.length;r++){let s=t[r].trim();if(!s||s.startsWith("#"))continue;let o=s.match(/^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);if(!o)continue;let i=o[1],p=o[2].trim();if(p.startsWith('"')&&p.endsWith('"')||p.startsWith("'")&&p.endsWith("'"))p=p.slice(1,-1);else{let u=p.indexOf(" #");u>=0&&(p=p.slice(0,u).trim())}let c=fe(i,p);a.push({name:i,surface:n,file:e.path,line:r+1,...c})}return a}function Rt(e){let n=[],a=e.content.split(/\r?\n/),t=new Set,r=(i,p,c="")=>{if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(i)||de(i))return;let u=`${i}:${p}`;if(t.has(u))return;t.add(u);let l=fe(i,c);n.push({name:i,surface:"docker",file:e.path,line:p,...l})},s=!1,o=0;for(let i=0;i<a.length;i++){let p=a[i],c=p.replace(/#.*$/,"");if(!c.trim())continue;let u=/\$\{([A-Za-z_][A-Za-z0-9_]*)(?:(?::-|-|\?|\+)([^}]*))?\}/g,l;for(;(l=u.exec(c))!==null;)r(l[1],i+1,l[2]??"${...}");let _=p.match(/^\s*/)?.[0].length??0;if(/^\s*environment\s*:\s*$/.test(c)){s=!0,o=_;continue}if(s)if(_<=o)s=!1;else{let x=c.match(/^\s*-\s*([A-Za-z_][A-Za-z0-9_]*)(?:=(.*))?$/);if(x){r(x[1],i+1,(x[2]??"").trim());continue}let A=c.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$/);if(A){r(A[1],i+1,A[2].trim().replace(/^['"]|['"]$/g,""));continue}}}return n}function $t(e){let n=[];return e.content.split(/\r?\n/).forEach((t,r)=>{let s=t.trim();if(!s||s.startsWith("#"))return;let o=s.match(/^(?:ENV|ARG)\s+([A-Za-z_][A-Za-z0-9_]*)(?:[=\s]+(.*))?$/i);if(!o)return;let i=o[1];if(de(i))return;let p=(o[2]??"").trim().replace(/^['"]|['"]$/g,""),c=fe(i,p);n.push({name:i,surface:"docker",file:e.path,line:r+1,...c})}),n}function It(e){let n=[],a=e.content.split(/\r?\n/),t=new Set,r=(i,p,c)=>{if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(i)||de(i)||i.startsWith("GITHUB_"))return;let u=`${i}:${p}`;t.has(u)||(t.add(u),n.push({name:i,surface:"github-actions",file:e.path,line:p,hasValue:!0,isPlaceholder:!0,looksLikeLiveSecret:!1,maskedPreview:c}))},s=!1,o=0;for(let i=0;i<a.length;i++){let p=a[i],c=p.replace(/#.*$/,"");if(!c.trim())continue;let u=/\$\{\{\s*(secrets|vars)\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}/g,l;for(;(l=u.exec(c))!==null;)r(l[2],i+1,`${l[1]}.${l[2]}`);let _=p.match(/^\s*/)?.[0].length??0;if(/^\s*env\s*:\s*$/.test(c)){s=!0,o=_;continue}if(s)if(_<=o)s=!1;else{let x=c.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(.*)$/);x&&r(x[1],i+1,x[2].trim()||"(env)")}}return n}function je(e,n){let a=e.indexOf(n);if(a<0)return 1;let t=1;for(let r=0;r<a;r++)e.charCodeAt(r)===10&&t++;return t}function kt(e){let n=[],a=new Set;try{let t=xe(e.content).cleanCode.replace(/,\s*([}\]])/g,"$1"),r=JSON.parse(t),s=(i,p)=>{if(Array.isArray(i))for(let c of i){let u=c.replace(/^!/,"").replace(/\*.*$/,"");!u||!/^[A-Za-z_][A-Za-z0-9_]*$/.test(u)||a.has(u)||(a.add(u),n.push({name:u,surface:"turborepo",file:e.path,line:je(e.content,c),hasValue:!0,isPlaceholder:!0,looksLikeLiveSecret:!1,maskedPreview:p}))}};s(r.globalEnv,"globalEnv"),s(r.globalPassThroughEnv,"globalPassThroughEnv");let o=r.tasks??r.pipeline??{};for(let[i,p]of Object.entries(o))s(p?.env,`tasks.${i}.env`),s(p?.passThroughEnv,`tasks.${i}.passThroughEnv`)}catch{}return n}function Pt(e){let n=[],a=e.path.split("/").pop()??e.path;if(a==="vercel.json")try{let t=xe(e.content).cleanCode.replace(/,\s*([}\]])/g,"$1"),r=JSON.parse(t),s={...r.env??{},...r.build?.env??{}};for(let[o,i]of Object.entries(s)){let p=fe(o,String(i));n.push({name:o,surface:"cloud",file:e.path,line:je(e.content,o),...p})}}catch{}else if(a==="wrangler.toml"||a==="netlify.toml"){let t=e.content.split(/\r?\n/),r=!1;t.forEach((s,o)=>{let i=s.replace(/#.*$/,"").trim();if(i){if(i.startsWith("[")){r=/^\[(?:vars|env\.[^\]]+\.vars|build\.environment)\]/i.test(i);return}if(r){let p=i.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);if(p){let c=p[2].trim().replace(/^['"]|['"]$/g,""),u=fe(p[1],c);n.push({name:p[1],surface:"cloud",file:e.path,line:o+1,...u})}}}})}return n}function We(e){let n=[],a=new Set,t=0;for(let u of e){let l=u.path.split("/").pop()??u.path;Ge(u.path)?(t++,a.add("dotenv-example"),n.push(...ze(u,"dotenv-example"))):_t(u.path)?(t++,a.add("dotenv"),n.push(...ze(u,"dotenv"))):/^(?:docker-compose|compose)(?:\.[A-Za-z0-9_-]+)?\.ya?ml$/i.test(l)?(t++,a.add("docker"),n.push(...Rt(u))):/^Dockerfile(?:\.[A-Za-z0-9_-]+)?$/i.test(l)?(t++,a.add("docker"),n.push(...$t(u))):/^\.github\/workflows\/.+\.ya?ml$/i.test(u.path)?(t++,a.add("github-actions"),n.push(...It(u))):l==="turbo.json"?(t++,a.add("turborepo"),n.push(...kt(u))):(l==="vercel.json"||l==="wrangler.toml"||l==="netlify.toml")&&(t++,a.add("cloud"),n.push(...Pt(u)))}let r=e.find(u=>u.path===".gitignore"),s=!!r,o=!1;r&&(o=r.content.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("#")).some(l=>/^(?:\/?\.env|\*\.env|\.env\*|\.env\.\*)$/.test(l)));let i=new Set;for(let u of n)u.surface==="dotenv"&&(u.looksLikeLiveSecret||!u.isPlaceholder)&&i.add(u.file);let p=!o&&i.size>0?Array.from(i):[];return{entries:n,configFilesCount:t,activeSurfaces:["dotenv","dotenv-example","docker","github-actions","turborepo","cloud"].filter(u=>a.has(u)),gitignoreStatus:{hasGitignore:s,ignoresDotEnv:o,exposedSecretFiles:p}}}function He(e){let n=new Map;for(let t of e.issues)n.has(t.code)||n.set(t.code,{id:t.code,shortDescription:{text:t.title},defaultConfiguration:{level:t.severity==="critical"?"error":t.severity==="warning"?"warning":"note"}});let a={$schema:"https://json.schemastore.org/sarif-2.1.0.json",version:"2.1.0",runs:[{tool:{driver:{name:"env-gaze",informationUri:"https://github.com/beibeifen/env-gaze",version:"1.0.0",rules:Array.from(n.values())}},results:e.issues.map(t=>({ruleId:t.code,level:t.severity==="critical"?"error":t.severity==="warning"?"warning":"note",message:{text:`${t.title}. ${t.message} Fix: ${t.suggestion}`},locations:t.file?[{physicalLocation:{artifactLocation:{uri:t.file},region:{startLine:t.line??1}}}]:[]}))}]};return JSON.stringify(a,null,2)}function Ze(e){let n=e.healthScore>=88?"brightgreen":e.healthScore>=70?"yellow":"crimson",a=[`## \u{1F441}\uFE0F env-gaze Report \u2014 \`${e.projectName}\``,"",`![Health Score](https://img.shields.io/badge/env--gaze-${e.healthScore}%2F100%20(${encodeURIComponent(e.grade)})-${n})`,"","| Metric | Count |","| :--- | ---: |",`| **Health Score** | **${e.healthScore} / 100 (${e.grade})** |`,`| **Code Files Scanned** | ${e.stats.filesScanned} |`,`| **Env Variables Tracked** | ${e.stats.totalEnvVars} |`,`| **Client-Bundle Secret Leaks** | ${e.stats.leakCount} |`,`| **Critical / Warning / Info** | ${e.stats.criticalCount} / ${e.stats.warningCount} / ${e.stats.infoCount} |`,""];if(e.leaks.length>0){a.push("### \u{1F6A8} Client-Bundle Secret Leak Paths","");for(let t of e.leaks)a.push(`- **\`${t.envName}\`** (${t.kind}):`,`  - Path: ${t.chain.map(r=>`\`${r.file}:${r.line}\``).join(" \u2192 ")}`,`  - Fix: ${t.remediation}`);a.push("")}if(e.issues.length>0){a.push("### \u{1F4CB} Diagnostics","");for(let t of e.issues.slice(0,25)){let r=t.severity==="critical"?"\u{1F534}":t.severity==="warning"?"\u{1F7E1}":"\u{1F535}",s=t.file?` (\`${t.file}:${t.line??1}\`)`:"";a.push(`- ${r} **[${t.code}]** ${t.title}${s}`)}a.push("")}else a.push("\u2705 **Zero environment leaks or configuration drift detected!**","");return a.join(`
+`)}var _e=[{id:"nextjs-ai-saas",name:"Next.js 15 AI SaaS (Vibe-Coded Leak)",nameZh:"Next.js 15 AI SaaS\uFF08\u5178\u578B Vibe Coding \u5BC6\u94A5\u6CC4\u6F0F\u73B0\u573A\uFF09",badge:"3 Critical Bugs",badgeZh:"3 \u4E2A\u81F4\u547D\u9690\u60A3",description:'A realistic Next.js App Router SaaS where a "use client" component indirectly pulls OPENAI_API_KEY across 3 import hops, exposes a Stripe secret with NEXT_PUBLIC_, and has a typo in webhook config.',descriptionZh:'\u771F\u5B9E\u8FD8\u539F AI \u8F85\u52A9\u5F00\u53D1\u7FFB\u8F66\u73B0\u573A\uFF1A"use client" \u7EC4\u4EF6\u9694\u4E86 3 \u5C42 import \u628A OPENAI_API_KEY \u62D6\u8FDB\u6D4F\u89C8\u5668\u5305\u3001\u8BEF\u7528 NEXT_PUBLIC_ \u66B4\u9732 Stripe \u79C1\u94A5\u3001Webhook \u53D8\u91CF\u62FC\u5199\u9519\u8BEF\u53CA Docker \u6F0F\u914D\u3002',files:[{path:"package.json",content:JSON.stringify({name:"acme-ai-copilot",version:"0.4.0",dependencies:{next:"15.1.0",react:"19.0.0",openai:"^4.77.0",stripe:"^17.5.0"}},null,2)},{path:"tsconfig.json",content:`{
+  // Standard Next.js path alias
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}`},{path:".gitignore",content:`node_modules/
+.next/
+.env
+.env*.local
+`},{path:".env",content:`NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_STRIPE_SECRET_KEY=sk_demo_stripe_live_secret_simulation_01
+OPENAI_API_KEY=sk-demo-openai-project-secret-simulation-01
+ANTHROPIC_API_KEY=sk-demo-anthropic-secret-simulation-01
+DATABASE_URL=postgresql://app:demo_db_pwd@db.internal:5432/prod
+STRIPE_WEBHOOK_SECRET=whsec_demo_webhook_signing_simulation_01
+PORT=3000
+`},{path:".env.example",content:`NEXT_PUBLIC_APP_URL=http://localhost:3000
+OPENAI_API_KEY=sk-proj-your_openai_key_here
+DATABASE_URL=postgresql://postgres:password@localhost:5432/acme
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret_here
+LEGACY_SENDGRID_API_KEY=SG.old_unused_key_here
+`},{path:"docker-compose.yml",content:`services:
+  web:
+    build: .
+    ports:
+      - "\${PORT:-3000}:3000"
+    environment:
+      - NEXT_PUBLIC_APP_URL=https://copilot.acme.dev
+      - OPENAI_API_KEY=\${OPENAI_API_KEY}
+      - DATABASE_URL=\${DATABASE_URL}
+      - LEGACY_SENDGRID_API_KEY=\${LEGACY_SENDGRID_API_KEY}
+`},{path:".github/workflows/deploy.yml",content:`name: Deploy Production
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_APP_URL: https://copilot.acme.dev
+      OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
+      DATABASE_URL: \${{ secrets.DATABASE_URL }}
+      STRIPE_WEBHOOK_SECRET: \${{ secrets.STRIPE_WEBHOOK_SECRET }}
+    steps:
+      - run: npm run build
+`},{path:"src/lib/openai.ts",content:`export type AiModelId = 'gpt-4.1' | 'claude-4-sonnet';
+
+// Server-side LLM client initialization (missing \`import 'server-only'\`!)
+export const openaiConfig = {
+  apiKey: process.env.OPENAI_API_KEY,
+  fallbackAnthropicKey: process.env.ANTHROPIC_API_KEY,
+  appOrigin: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
+};
+
+export function estimatePromptCost(tokens: number, model: AiModelId): number {
+  return model === 'gpt-4.1' ? tokens * 0.00001 : tokens * 0.000015;
+}
+`},{path:"src/utils/prompt-formatter.ts",content:`// Shared utility inadvertently value-importing from openai.ts!
+import { estimatePromptCost, type AiModelId } from '@/lib/openai';
+
+export function formatTokenBadge(tokens: number, model: AiModelId): string {
+  const usd = estimatePromptCost(tokens, model);
+  return \`\${tokens} tok (~$\${usd.toFixed(4)})\`;
+}
+`},{path:"src/app/chat/ChatComposer.tsx",content:`'use client';
+
+// Try editing line 4 to \`import type { AiModelId } from '@/lib/openai'\`
+// and decoupling prompt-formatter to watch the critical leak disappear live!
+import { formatTokenBadge } from '@/utils/prompt-formatter';
+import type { AiModelId } from '@/lib/openai';
+
+export function ChatComposer({ tokens, model }: { tokens: number; model: AiModelId }) {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
+  return \`[\${appUrl}] Cost: \${formatTokenBadge(tokens, model)}\`;
+}
+`},{path:"src/app/pricing/CheckoutButton.tsx",content:`'use client';
+
+export function CheckoutButton() {
+  // CRITICAL BLUNDER: Developer prefixed a secret key with NEXT_PUBLIC_ so React could read it!
+  const stripeKey = process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY;
+  return \`Checkout initialized (\${Boolean(stripeKey)})\`;
+}
+`},{path:"src/lib/db.ts",content:`import 'server-only';
+
+export interface UserRecord {
+  id: string;
+  email: string;
+}
+
+export const dbConnectionString = process.env.DATABASE_URL;
+`},{path:"src/app/chat/UserAvatar.tsx",content:`'use client';
+
+// SAFE: TypeScript \`import type\` is erased at compile time \u2014 env-gaze knows this does NOT leak DATABASE_URL!
+import type { UserRecord } from '@/lib/db';
+
+export function renderUserEmail(user: UserRecord): string {
+  return user.email;
+}
+`},{path:"src/app/api/webhooks/stripe/route.ts",content:`import { dbConnectionString } from '@/lib/db';
+
+export async function POST() {
+  // Subtle typo: SERCET instead of SECRET! Crashes only when Stripe sends a live webhook.
+  const secret = process.env.STRIPE_WEBHOOK_SERCET;
+  const port = process.env.PORT ?? '3000';
+  return { ok: Boolean(secret && dbConnectionString), port };
+}
+`}]},{id:"turborepo-monorepo",name:"Turborepo Monorepo (Cache & gitignore Hazard)",nameZh:"Turborepo \u5168\u6808\u5DE5\u7A0B\uFF08\u6784\u5EFA\u7F13\u5B58\u6C61\u67D3\u4E0E .env \u88F8\u5954\uFF09",badge:"Turbo + Git Risk",badgeZh:"\u7F13\u5B58\u4E0E\u6CC4\u9732\u98CE\u9669",description:"A Turborepo monorepo where build-time env vars are missing from turbo.json (breaking remote cache invalidation) and a live .env file is missing from .gitignore.",descriptionZh:"\u5C55\u793A Monorepo \u9AD8\u9891\u4E8B\u6545\uFF1A\u65B0\u52A0\u7684 REDIS_URL \u4E0E RESEND_API_KEY \u6F0F\u914D\u8FDB turbo.json \u5BFC\u81F4\u8FDC\u7A0B\u6784\u5EFA\u7F13\u5B58\u5F02\u5E38\uFF0C\u4E14\u5305\u542B\u771F\u5B9E\u5BC6\u94A5\u7684 .env \u672A\u88AB .gitignore \u4FDD\u62A4\u3002",files:[{path:"package.json",content:JSON.stringify({name:"nebula-monorepo",private:!0},null,2)},{path:".gitignore",content:`node_modules/
+dist/
+.turbo/
+`},{path:"turbo.json",content:`{
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["DATABASE_URL", "NEXT_PUBLIC_API_BASE"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": ["SENTRY_DSN"]
+    }
+  }
+}`},{path:".env",content:`DATABASE_URL=postgresql://admin:demo_prod_pwd@db.nebula.io:5432/core
+REDIS_URL=rediss://default:demo_redis_token_sim@cache.nebula.io:6379
+RESEND_API_KEY=re_demo_resend_secret_simulation_01
+NEXT_PUBLIC_API_BASE=https://api.nebula.io
+`},{path:".env.example",content:`DATABASE_URL=postgresql://postgres:postgres@localhost:5432/core
+NEXT_PUBLIC_API_BASE=http://localhost:4000
+OLD_ALGOLIA_INDEX=prod_docs_v1
+`},{path:"apps/web/src/lib/mailer.ts",content:`export const mailerConfig = {
+  resendKey: process.env.RESEND_API_KEY,
+  redisUrl: process.env.REDIS_URL,
+  dbUrl: process.env.DATABASE_URL,
+};
+`},{path:"apps/web/src/components/ApiStatus.tsx",content:`'use client';
+
+export function getApiEndpoint() {
+  return process.env.NEXT_PUBLIC_API_BASE ?? 'http://localhost:4000';
+}
+`}]},{id:"hardened-reference",name:"Hardened Reference Architecture (100 / A+)",nameZh:"\u6EE1\u5206\u6700\u4F73\u5B9E\u8DF5\u67B6\u6784\uFF08Score 100 / A+\uFF09",badge:"100 / A+",badgeZh:"\u6EE1\u5206\u6807\u6746",description:"Zero leaks, strict server-only boundaries, type-only client imports, and 100% parity across code, .env.example, Docker, and GitHub Actions.",descriptionZh:"\u96F6\u524D\u7AEF\u5BC6\u94A5\u6CC4\u6F0F\u3001\u4E25\u683C\u4F7F\u7528 server-only \u4E0E import type \u9694\u79BB\u5BA2\u6237\u7AEF\u8FB9\u754C\uFF0C\u4E14\u4EE3\u7801\u3001.env.example\u3001Docker \u4E0E GitHub Actions 100% \u5BF9\u9F50\u3002",files:[{path:"package.json",content:JSON.stringify({name:"fortress-stack",dependencies:{next:"15.1.0"}},null,2)},{path:".gitignore",content:`node_modules/
+.next/
+.env
+.env*.local
+`},{path:".env.example",content:`NEXT_PUBLIC_SITE_URL=http://localhost:3000
+DATABASE_URL=postgresql://postgres:password@localhost:5432/fortress
+OPENAI_API_KEY=sk-proj-your_openai_key_here
+PORT=3000
+`},{path:"docker-compose.yml",content:`services:
+  app:
+    environment:
+      - NEXT_PUBLIC_SITE_URL=\${NEXT_PUBLIC_SITE_URL}
+      - DATABASE_URL=\${DATABASE_URL}
+      - OPENAI_API_KEY=\${OPENAI_API_KEY}
+      - PORT=\${PORT:-3000}
+`},{path:".github/workflows/ci.yml",content:`name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_URL: https://fortress.dev
+      DATABASE_URL: \${{ secrets.DATABASE_URL }}
+      OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - run: npm test
+`},{path:"src/server/ai.ts",content:`import 'server-only';
+
+export interface CompletionResult {
+  id: string;
+  reply: string;
+}
+
+export function createServerClient() {
+  const { DATABASE_URL, OPENAI_API_KEY, PORT = '3000' } = process.env;
+  return { DATABASE_URL, OPENAI_API_KEY, PORT };
+}
+`},{path:"src/components/ReplyCard.tsx",content:`'use client';
+
+import type { CompletionResult } from '../server/ai';
+
+export function formatReply(res: CompletionResult): string {
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+  return \`[\${site}] \${res.reply}\`;
+}
+`}]}];function Xe(e,n){return n?"public-client":/(?:OPENAI|ANTHROPIC|GEMINI|CLAUDE|COHERE|REPLICATE|HUGGINGFACE|GROQ|DEEPSEEK|PINECONE|WEAVIATE|QDRANT|LANGCHAIN|OLLAMA|LLM|AI_)/i.test(e)?"ai-api":/(?:DATABASE|DB_|POSTGRES|PG_|MYSQL|MONGO|REDIS|SUPABASE|PRISMA|DRIZZLE|S3_|AWS_BUCKET|R2_|BLOB|STORAGE)/i.test(e)?"database-storage":/(?:STRIPE|PAYPAL|LEMONSQUEEZY|PADDLE|WEBHOOK|BILLING|RESEND|SENDGRID|POSTMARK|SMTP|TWILIO)/i.test(e)?"payment-webhook":/(?:AUTH|JWT|SESSION|CLERK|NEXTAUTH|OAUTH|GITHUB_CLIENT|GOOGLE_CLIENT|SECRET|PRIVATE|TOKEN|PASSWORD|SIGNING|ENCRYPTION)/i.test(e)?"auth-security":"infra-runtime"}var wt={"public-client":"Public / Browser-Safe Variables","ai-api":"AI & LLM Provider Keys","database-storage":"Database, Cache & Object Storage","auth-security":"Authentication & Cryptography Secrets","payment-webhook":"Payments, Webhooks & Messaging","infra-runtime":"Runtime & Infrastructure Configuration"};function Ct(e){if(e.fallbackValue!==void 0&&!e.looksSensitive)return e.fallbackValue;let n=e.name.toUpperCase();return n.includes("PORT")?e.fallbackValue??"3000":n.includes("POSTGRES")||n==="DATABASE_URL"?"postgresql://postgres:password@localhost:5432/app":n.includes("REDIS")?"redis://localhost:6379":n.includes("MONGO")?"mongodb://localhost:27017/app":n.endsWith("_URL")||n.endsWith("_URI")||n.endsWith("_ORIGIN")||n.endsWith("_HOST")?e.isPublicPrefix?"http://localhost:3000":"https://api.example.com":n.startsWith("OPENAI_")?"sk-proj-your_openai_key_here":n.startsWith("ANTHROPIC_")?"sk-ant-your_anthropic_key_here":n.includes("STRIPE")&&n.includes("WEBHOOK")?"whsec_your_webhook_secret_here":n.includes("STRIPE")?e.isPublicPrefix?"pk_test_your_key_here":"sk_test_your_key_here":n.startsWith("ENABLE_")||n.startsWith("USE_")||n.startsWith("IS_")?e.fallbackValue??"false":e.looksSensitive?`your_${e.name.toLowerCase()}_here`:e.fallbackValue??""}function Re(e){let n=e.name.toUpperCase(),a="z.string().min(1)";if(n==="NODE_ENV")return a="z.enum(['development', 'test', 'production']).default('development')",a;if(n.includes("PORT")||n.endsWith("_TIMEOUT")||n.endsWith("_MS")||n.endsWith("_LIMIT")||n.endsWith("_RETRIES"))a="z.coerce.number().int().positive()";else if(n.endsWith("_URL")||n.endsWith("_URI")||n.endsWith("_ENDPOINT")||n.endsWith("_ORIGIN"))a="z.string().url()";else if(n.endsWith("_EMAIL"))a="z.string().email()";else{if(n.startsWith("ENABLE_")||n.startsWith("IS_")||n.startsWith("FEATURE_"))return a="z.enum(['true', 'false']).default('false')",a;n.startsWith("OPENAI_API_KEY")?a="z.string().startsWith('sk-')":n.includes("WEBHOOK_SECRET")&&n.includes("STRIPE")&&(a="z.string().startsWith('whsec_')")}if(e.hasFallbackInCode&&e.fallbackValue!==void 0&&!e.looksSensitive){let r=a.includes("z.coerce.number()")&&/^[0-9]+$/.test(e.fallbackValue)?e.fallbackValue:`'${e.fallbackValue.replace(/'/g,"\\'")}'`;a+=`.default(${r})`}return a}function Ke(e){let n=e.filter(r=>!r.isSystemBuiltin&&r.status!=="zombie"&&r.status!=="typo");if(n.length===0)return`# Generated by env-gaze \u2014 no active environment variables detected.
+`;let a=["# ============================================================================","# Environment Template \u2014 Auto-generated by env-gaze","# Copy to `.env` or `.env.local` and fill in required secrets.","# ============================================================================",""],t=["public-client","ai-api","database-storage","auth-security","payment-webhook","infra-runtime"];for(let r of t){let s=n.filter(o=>o.category===r);if(s.length!==0){a.push(`# --- ${wt[r]} ---`);for(let o of s){let i=Array.from(new Set(o.codeRefs.map(p=>p.file)));if(i.length>0){let p=i.length<=2?i.join(", "):`${i.slice(0,2).join(", ")} (+${i.length-2} more)`;a.push(`# Used in: ${p}${o.hasFallbackInCode?" (optional, has fallback)":" (required)"}`)}a.push(`${o.name}=${Ct(o)}`)}a.push("")}}return`${a.join(`
+`).trimEnd()}
+`}function Ye(e){let n=e.filter(s=>!s.isSystemBuiltin&&s.status!=="zombie"&&s.status!=="typo"),a=n.filter(s=>!s.isPublicPrefix),t=n.filter(s=>s.isPublicPrefix),r=["// Auto-generated by env-gaze \u2014 Type-safe runtime environment validation","import { z } from 'zod';",""];if(a.length>0){r.push("const serverSchema = z.object({");for(let s of a)r.push(`  ${s.name}: ${Re(s)},`);r.push("});","")}if(t.length>0){r.push("const clientSchema = z.object({");for(let s of t)r.push(`  ${s.name}: ${Re(s)},`);r.push("});","")}return a.length>0&&t.length>0?r.push('export const env = typeof window === "undefined"',"  ? serverSchema.merge(clientSchema).parse(process.env)","  : (clientSchema.parse({",...t.map(s=>`      ${s.name}: process.env.${s.name},`),"    }) as z.infer<typeof serverSchema> & z.infer<typeof clientSchema>);"):a.length>0?r.push("export const env = serverSchema.parse(process.env);"):t.length>0?r.push("export const env = clientSchema.parse({",...t.map(s=>`  ${s.name}: process.env.${s.name},`),"});"):r.push("export const env = {};"),r.push(""),r.join(`
+`)}function qe(e){let n=e.filter(s=>!s.isSystemBuiltin&&s.status!=="zombie"&&s.status!=="typo"),a=n.filter(s=>!s.isPublicPrefix),t=n.filter(s=>s.isPublicPrefix);return["// Auto-generated by env-gaze \u2014 @t3-oss/env-nextjs strict boundary schema","import { createEnv } from '@t3-oss/env-nextjs';","import { z } from 'zod';","","export const env = createEnv({","  server: {",...a.map(s=>`    ${s.name}: ${Re(s)},`),"  },","  client: {",...t.map(s=>`    ${s.name}: ${Re(s)},`),"  },","  runtimeEnv: {",...n.map(s=>`    ${s.name}: process.env.${s.name},`),"  },","});",""].join(`
+`)}function Je(e){if(e.length!==0)return JSON.stringify({globalEnv:e.sort()},null,2)}function Lt(e,n){let a=e.length,t=n.length,r=Array.from({length:t+1},(s,o)=>o);for(let s=1;s<=a;s++){let o=r[0];r[0]=s;for(let i=1;i<=t;i++){let p=r[i];e[s-1]===n[i-1]?r[i]=o:r[i]=1+Math.min(o,r[i],r[i-1]),o=p}}return r[t]}function Nt(e,n){if(e.length<5)return;let a;for(let[t,r]of n.entries()){if(t===e||Math.abs(t.length-e.length)>3)continue;let s=Lt(e,t),o=e.length>=12?3:2;s>0&&s<=o&&(!a||s<a.distance)&&(a={target:t,distance:s,definedIn:r})}return a}function Mt(e){let n=new Map;for(let o of e)n.set(o.path,o);let a=e.filter(o=>o.boundary==="client"),t=[],r=new Set,s=new Set;for(let o of e)for(let i of o.envRefs)if(i.isPublicPrefix&&pe(i.name)){let p=`public-secret:${i.name}:${o.path}`;if(r.has(p))continue;r.add(p),t.push({id:`leak-${t.length+1}`,envName:i.name,severity:"critical",kind:"public-prefix-secret",clientEntryFile:o.path,secretSourceFile:o.path,chain:[{file:o.path,line:i.line,snippet:i.snippet,boundary:o.boundary}],remediation:`Remove the public client prefix from "${i.name}" and move the API call to a Server Action or API Route. Public-prefixed variables are inlined directly into public browser JS bundles.`,remediationZh:`\u8BF7\u79FB\u9664 "${i.name}" \u7684\u524D\u7AEF\u516C\u5F00\u524D\u7F00\uFF08NEXT_PUBLIC_ / VITE_ \u7B49\uFF09\uFF0C\u5E76\u5C06\u8C03\u7528\u79FB\u81F3\u670D\u52A1\u7AEF API Route \u6216 Server Action\u3002\u5E26\u516C\u5F00\u524D\u7F00\u7684\u53D8\u91CF\u4F1A\u88AB\u6253\u5305\u5668\u660E\u6587\u5185\u8054\u8FDB\u6D4F\u89C8\u5668 JS \u5305\uFF01`})}for(let o of a){s.add(o.path);for(let c of o.envRefs)if(!c.isPublicPrefix&&!c.isSystemBuiltin){let u=`direct:${o.path}:${c.name}`;r.has(u)||(r.add(u),t.push({id:`leak-${t.length+1}`,envName:c.name,severity:pe(c.name)?"critical":"high",kind:"direct-client-access",clientEntryFile:o.path,secretSourceFile:o.path,chain:[{file:o.path,line:c.line,snippet:c.snippet,boundary:o.boundary}],remediation:`"${o.path}" runs in the browser (${o.boundaryReason}) and directly reads private variable "${c.name}". Move secret access to a server endpoint, or add a public prefix ONLY if the value is safe to expose publicly.`,remediationZh:`"${o.path}" \u5904\u4E8E\u524D\u7AEF\u5BA2\u6237\u7AEF\u8FB9\u754C\uFF08${o.boundaryReason}\uFF09\uFF0C\u5374\u76F4\u63A5\u8BFB\u53D6\u4E86\u79C1\u6709\u53D8\u91CF "${c.name}"\u3002\u8BF7\u5C06\u5BC6\u94A5\u903B\u8F91\u62BD\u79BB\u5230\u670D\u52A1\u7AEF\u63A5\u53E3\uFF0C\u6216\u4EC5\u5728\u786E\u8BA4\u975E\u654F\u611F\u65F6\u6539\u7528\u516C\u5F00\u524D\u7F00\u3002`}))}let i=new Set([o.path]),p=[{currentFile:o.path,hops:[{file:o.path,line:1,snippet:o.boundaryReason,boundary:o.boundary}]}];for(;p.length>0;){let{currentFile:c,hops:u}=p.shift(),l=n.get(c);if(l)for(let _ of l.imports){if(_.isTypeOnly||!_.to)continue;let x=n.get(_.to);if(!x)continue;s.add(x.path);let A=u.slice();if(A[A.length-1]={...A[A.length-1],line:_.line,snippet:_.snippet,symbols:_.importedSymbols},x.hasServerOnlyGuard&&x.boundary==="server-guarded"&&x.boundaryReason.includes("server-only")){let S=`server-only:${o.path}:${x.path}`;r.has(S)||(r.add(S),t.push({id:`leak-${t.length+1}`,envName:"(server-only module)",severity:"high",kind:"server-only-violation",clientEntryFile:o.path,secretSourceFile:x.path,chain:[...A,{file:x.path,line:1,snippet:"import 'server-only'",boundary:x.boundary}],remediation:`Client module "${o.path}" transitively value-imports "${x.path}" which is guarded by 'server-only'. Change the import to \`import type\` if only types are needed, or split shared pure helpers into a separate client-safe file.`,remediationZh:`\u5BA2\u6237\u7AEF\u7EC4\u4EF6 "${o.path}" \u901A\u8FC7\u8FD0\u884C\u65F6 import \u94FE\u95F4\u63A5\u5F15\u5165\u4E86\u53D7 'server-only' \u4FDD\u62A4\u7684 "${x.path}"\uFF08\u4F1A\u5BFC\u81F4\u6784\u5EFA\u62A5\u9519\uFF09\u3002\u5982\u679C\u4EC5\u4F7F\u7528\u7C7B\u578B\u8BF7\u6539\u4E3A \`import type\`\uFF0C\u5426\u5219\u8BF7\u5C06\u7EAF\u5DE5\u5177\u51FD\u6570\u62C6\u5206\u5230\u72EC\u7ACB\u6587\u4EF6\u3002`}))}for(let S of x.envRefs)if(!S.isPublicPrefix&&!S.isSystemBuiltin){let I=`chain:${S.name}:${x.path}:${o.path}`;if(!r.has(I)){r.add(I);let R=[...A,{file:x.path,line:S.line,snippet:S.snippet,boundary:x.boundary}];t.push({id:`leak-${t.length+1}`,envName:S.name,severity:pe(S.name)?"critical":"high",kind:"client-import-chain",clientEntryFile:o.path,secretSourceFile:x.path,chain:R,remediation:`Client bundle "${o.path}" pulls in "${x.path}" (${R.length-1} hop${R.length-1>1?"s":""}), which reads private "${S.name}". Extract pure client helpers out of "${x.path}", use \`import type\` for TypeScript types, and add \`import 'server-only'\` to "${x.path}".`,remediationZh:`\u524D\u7AEF\u7EC4\u4EF6 "${o.path}" \u7ECF\u8FC7 ${R.length-1} \u5C42 import \u94FE\u628A "${x.path}" \u62D6\u8FDB\u4E86\u524D\u7AEF Bundle\uFF0C\u800C\u540E\u8005\u8BFB\u53D6\u4E86\u670D\u52A1\u7AEF\u79C1\u6709\u53D8\u91CF "${S.name}"\uFF01\u8BF7\u5C06\u524D\u7AEF\u590D\u7528\u7684\u7EAF\u51FD\u6570\u62C6\u51FA\uFF0C\u7EAF\u7C7B\u578B\u5F15\u7528\u6539\u4E3A \`import type\`\uFF0C\u5E76\u5728 "${x.path}" \u9876\u90E8\u52A0\u4E0A \`import 'server-only'\`\u3002`})}}i.has(x.path)||(i.add(x.path),p.push({currentFile:x.path,hops:[...A,{file:x.path,line:1,snippet:x.boundaryReason,boundary:x.boundary}]}))}}}return{leaks:t,clientReachableFiles:s}}function Ot(e){return e>=96?"A+":e>=88?"A":e>=76?"B":e>=62?"C":e>=45?"D":"F"}function $e(e,n={}){let a=performance.now(),t=e.map(d=>({path:ue(d.path),content:d.content})),r=Ve(t),s=We(t),{leaks:o,clientReachableFiles:i}=Mt(r),p=new Set,c=new Map;for(let d of r)for(let M of d.envRefs){if(!n.includeSystemBuiltins&&M.isSystemBuiltin)continue;p.add(M.name);let y=c.get(M.name)??[];y.push(M),c.set(M.name,y)}let u=new Map,l=()=>({dotenv:[],"dotenv-example":[],docker:[],"github-actions":[],turborepo:[],cloud:[]}),_=new Map;for(let d of s.entries){if(!n.includeSystemBuiltins&&de(d.name))continue;p.add(d.name);let M=u.get(d.name)??l();M[d.surface].push(d),u.set(d.name,M),_.has(d.name)||_.set(d.name,`${d.file}:${d.line}`)}let x=new Set(o.filter(d=>d.kind!=="server-only-violation").map(d=>d.envName)),A=s.activeSurfaces.includes("dotenv-example"),S=s.activeSurfaces.includes("docker")||s.activeSurfaces.includes("github-actions")||s.activeSurfaces.includes("cloud"),I=s.activeSurfaces.includes("turborepo"),R=[],Z=1,$=()=>`ISS-${String(Z++).padStart(3,"0")}`;for(let d of o){let M=d.kind==="public-prefix-secret"?"PUBLIC_PREFIX_SECRET":d.kind==="server-only-violation"?"SERVER_ONLY_VIOLATION":"CLIENT_SECRET_LEAK",y=d.chain[0],w=d.chain[d.chain.length-1],W=d.chain.map(ae=>ae.file).join(" -> ");R.push({id:$(),code:M,severity:"critical",envName:d.envName,title:d.kind==="public-prefix-secret"?`Secret key "${d.envName}" exposed via public browser prefix`:d.kind==="server-only-violation"?`Client component imports 'server-only' module "${d.secretSourceFile}"`:`Private env "${d.envName}" leaks into client bundle "${d.clientEntryFile}"`,titleZh:d.kind==="public-prefix-secret"?`\u654F\u611F\u5BC6\u94A5 "${d.envName}" \u88AB\u9519\u8BEF\u52A0\u4E0A\u4E86\u524D\u7AEF\u516C\u5F00\u524D\u7F00`:d.kind==="server-only-violation"?`\u524D\u7AEF\u7EC4\u4EF6\u901A\u8FC7\u8FD0\u884C\u65F6\u5BFC\u5165\u94FE\u5F15\u7528\u4E86 'server-only' \u6A21\u5757 "${d.secretSourceFile}"`:`\u670D\u52A1\u7AEF\u79C1\u6709\u53D8\u91CF "${d.envName}" \u987A\u7740 import \u94FE\u6CC4\u6F0F\u8FDB\u524D\u7AEF\u5305 "${d.clientEntryFile}"`,message:`Import trace: ${W} (reads ${d.envName} at line ${w.line}).`,messageZh:`\u6C61\u67D3\u4F20\u64AD\u94FE\u8DEF\uFF1A${W}\uFF08\u5728\u7B2C ${w.line} \u884C\u8BFB\u53D6 ${d.envName}\uFF09\u3002`,file:y.file,line:y.line,suggestion:d.remediation,suggestionZh:d.remediationZh})}if(s.gitignoreStatus.exposedSecretFiles.length>0){let d=s.gitignoreStatus.exposedSecretFiles.join(", ");R.push({id:$(),code:"UNIGNORED_ENV_SECRET",severity:"critical",envName:".env",title:`Live env file (${d}) is not protected by .gitignore`,titleZh:`\u5305\u542B\u771F\u5B9E\u914D\u7F6E\u7684\u73AF\u5883\u53D8\u91CF\u6587\u4EF6 (${d}) \u672A\u88AB\u52A0\u5165 .gitignore`,message:`${d} contains non-placeholder values, and .gitignore does not ignore ".env". Running "git add ." risks committing secrets to Git history.`,messageZh:`${d} \u4E2D\u5B58\u5728\u975E\u5360\u4F4D\u7B26\u5BC6\u94A5\u503C\uFF0C\u4F46 .gitignore \u672A\u914D\u7F6E\u5FFD\u7565 .env\uFF0C\u968F\u65F6\u53EF\u80FD\u88AB\u8BEF\u63D0\u4EA4\u81F3 Git \u4ED3\u5E93\u5386\u53F2\uFF01`,file:s.gitignoreStatus.exposedSecretFiles[0],line:1,suggestion:"Add `.env` and `.env*.local` to `.gitignore` immediately.",suggestionZh:"\u8BF7\u7ACB\u5373\u5728 `.gitignore` \u4E2D\u6DFB\u52A0 `.env` \u4E0E `.env*.local`\u3002"})}let V=[],h=[],b=new Map,O=Array.from(p).sort(),C=new Map;for(let d of O){let M=c.get(d)??[],y=u.get(d)??l(),w=Object.values(y).some(W=>W.length>0);if(M.length>0&&!w){let W=Nt(d,_);W&&(C.set(d,W),b.set(W.target,d))}}for(let d of O){let M=c.get(d)??[],y=u.get(d)??l(),w=Ae(d),W=de(d),ae=pe(d),be=M.length>0&&M.every(L=>L.hasFallback),me=M.find(L=>L.fallbackValue!==void 0)?.fallbackValue,Te=x.has(d)||M.some(L=>i.has(L.file)),Ee=Object.values(y).some(L=>L.length>0),ke=y["dotenv-example"].length>0,ye=y.docker.length>0||y["github-actions"].length>0||y.cloud.length>0,Pe=y.turborepo.length>0,ne=C.get(d),le="healthy";if(x.has(d))le="leak";else if(ne){le="typo";let L=M[0];R.push({id:$(),code:"SUSPECTED_TYPO",severity:"critical",envName:d,relatedVar:ne.target,title:`Suspected typo "${d}" in code (did you mean "${ne.target}"?)`,titleZh:`\u4EE3\u7801\u4E2D\u7591\u4F3C\u62FC\u5199\u9519\u8BEF "${d}"\uFF08\u4F60\u662F\u4E0D\u662F\u60F3\u5199 "${ne.target}"\uFF1F\uFF09`,message:`"${d}" is read at ${L.file}:${L.line} with no matching config entry, while "${ne.target}" (edit distance ${ne.distance}) is defined in ${ne.definedIn}.`,messageZh:`"${d}" \u5728 ${L.file}:${L.line} \u88AB\u8BFB\u53D6\u4F46\u672A\u5728\u4EFB\u4F55\u914D\u7F6E\u4E2D\u5B9A\u4E49\uFF0C\u800C\u9AD8\u5EA6\u76F8\u4F3C\u7684 "${ne.target}" \u5DF2\u5728 ${ne.definedIn} \u4E2D\u5B9A\u4E49\u3002`,file:L.file,line:L.line,suggestion:`Rename "${d}" to "${ne.target}" in ${L.file}:${L.line}.`,suggestionZh:`\u8BF7\u68C0\u67E5\u5E76\u5C06 ${L.file}:${L.line} \u4E2D\u7684 "${d}" \u4FEE\u6B63\u4E3A "${ne.target}"\u3002`})}else if(M.length===0&&Ee)if(b.has(d))le="drift";else{le="zombie";let L=Object.values(y).flat()[0];R.push({id:$(),code:"ZOMBIE_VARIABLE",severity:"info",envName:d,title:`Zombie variable "${d}" defined in config but unused in code`,titleZh:`\u50F5\u5C38\u53D8\u91CF "${d}" \u5728\u914D\u7F6E\u6587\u4EF6\u4E2D\u5B58\u5728\uFF0C\u4F46\u5168\u5E93\u4EE3\u7801 0 \u6B21\u5F15\u7528`,message:`Defined in ${L.file}:${L.line}, with zero references across ${r.length} scanned code files.`,messageZh:`\u5B9A\u4E49\u4E8E ${L.file}:${L.line}\uFF0C\u4F46\u5728\u626B\u63CF\u7684 ${r.length} \u4E2A\u6E90\u7801\u6587\u4EF6\u4E2D\u6CA1\u6709\u4EFB\u4F55\u5F15\u7528\u3002`,file:L.file,line:L.line,suggestion:`Remove stale "${d}" from ${L.file} if no longer needed by external tooling.`,suggestionZh:`\u82E5\u786E\u8BA4\u65E0\u5916\u90E8\u811A\u672C\u4F9D\u8D56\uFF0C\u5EFA\u8BAE\u4ECE ${L.file} \u4E2D\u6E05\u7406\u5E9F\u5F03\u7684 "${d}"\u3002`})}else if(M.length>0&&!W){let L=!1,H=M[0];A&&!ke&&(L=!0,R.push({id:$(),code:"MISSING_IN_EXAMPLE",severity:"warning",envName:d,title:`"${d}" is used in code but undocumented in .env.example`,titleZh:`"${d}" \u5728\u4EE3\u7801\u4E2D\u4F7F\u7528\uFF0C\u4F46\u6F0F\u5199\u8FDB\u4E86 .env.example`,message:`Referenced in ${H.file}:${H.line}, missing from .env.example template.`,messageZh:`\u5728 ${H.file}:${H.line} \u4E2D\u88AB\u4F7F\u7528\uFF0C\u4F46\u672A\u8BB0\u5F55\u5230 .env.example \u6A21\u677F\uFF0C\u65B0\u6210\u5458\u62C9\u4EE3\u7801\u8DD1\u4E0D\u8D77\u6765\u3002`,file:H.file,line:H.line,suggestion:`Add "${d}=" to .env.example (or run \`npx env-gaze --write-example\`).`,suggestionZh:`\u5C06 "${d}=" \u8865\u5145\u8FDB .env.example\uFF08\u6216\u76F4\u63A5\u8FD0\u884C \`npx env-gaze --write-example\` \u81EA\u52A8\u751F\u6210\uFF09\u3002`})),S&&!ye&&!be&&(L=!0,R.push({id:$(),code:"MISSING_IN_DEPLOY",severity:"warning",envName:d,title:`"${d}" has no fallback and is missing from Docker / CI / Cloud configs`,titleZh:`"${d}" \u65E0\u9ED8\u8BA4\u503C\u515C\u5E95\uFF0C\u4E14\u5728 Docker / CI / \u90E8\u7F72\u914D\u7F6E\u4E2D\u6F0F\u914D`,message:`Required at ${H.file}:${H.line} without fallback, but absent from Docker, GitHub Actions, and Cloud deployment manifests.`,messageZh:`${H.file}:${H.line} \u5F3A\u4F9D\u8D56\u8BE5\u53D8\u91CF\u4E14\u65E0\u9ED8\u8BA4\u503C\u515C\u5E95\uFF0C\u4F46\u5728 Docker / GitHub Actions / \u4E91\u7AEF\u914D\u7F6E\u4E2D\u5747\u672A\u6CE8\u5165\uFF0C\u4E0A\u7EBF\u6781\u6613\u5D29\u6E83\u3002`,file:H.file,line:H.line,suggestion:`Inject "${d}" into your deployment workflow / docker-compose environment block.`,suggestionZh:`\u8BF7\u5C06 "${d}" \u6CE8\u5165\u5230 docker-compose \u6216 GitHub Actions \u90E8\u7F72\u73AF\u5883\u53D8\u91CF\u4E2D\u3002`})),I&&!Pe&&(L=!0,h.push(d),R.push({id:$(),code:"MISSING_IN_TURBO",severity:"warning",envName:d,title:`"${d}" is omitted from turbo.json (Turborepo cache / strict env hazard)`,titleZh:`"${d}" \u672A\u58F0\u660E\u5728 turbo.json \u4E2D\uFF08\u4F1A\u5BFC\u81F4 Turborepo \u7F13\u5B58\u6C61\u67D3\u6216\u4E25\u683C\u6A21\u5F0F\u4E0B\u8BFB\u4E0D\u5230\u503C\uFF09`,message:`Read in ${H.file}:${H.line}, but not listed in turbo.json "env" or "globalEnv". Turborepo strict mode strips undeclared env vars and ignores changes in cache hashes!`,messageZh:`\u5728 ${H.file}:${H.line} \u4E2D\u8BFB\u53D6\uFF0C\u4F46\u672A\u5217\u5165 turbo.json \u7684 env/globalEnv\u3002Turborepo \u4E25\u683C\u6A21\u5F0F\u4F1A\u8FC7\u6EE4\u672A\u58F0\u660E\u53D8\u91CF\uFF0C\u4E14\u6539\u73AF\u5883\u53D8\u91CF\u4E0D\u4F1A\u89E6\u53D1\u7F13\u5B58\u5931\u6548\uFF01`,file:"turbo.json",line:1,suggestion:`Add "${d}" to "globalEnv" or the relevant task's "env" array in turbo.json.`,suggestionZh:`\u8BF7\u5C06 "${d}" \u52A0\u5165 turbo.json \u7684 "globalEnv" \u6216\u5BF9\u5E94\u6784\u5EFA\u4EFB\u52A1\u7684 "env" \u5217\u8868\u4E2D\u3002`})),!A&&!Ee&&!be&&(L=!0,R.push({id:$(),code:"MISSING_IN_EXAMPLE",severity:"warning",envName:d,title:`"${d}" is required in code without any .env or .env.example file`,titleZh:`"${d}" \u5728\u4EE3\u7801\u4E2D\u88AB\u5F3A\u4F9D\u8D56\uFF0C\u4F46\u9879\u76EE\u6CA1\u6709\u4EFB\u4F55\u5BF9\u5E94\u7684\u73AF\u5883\u914D\u7F6E\u6A21\u677F`,message:`Read in ${H.file}:${H.line} without fallback or configuration template.`,messageZh:`\u5728 ${H.file}:${H.line} \u4E2D\u8BFB\u53D6\u4E14\u65E0\u9ED8\u8BA4\u503C\uFF0C\u5EFA\u8BAE\u751F\u6210 .env.example\u3002`,file:H.file,line:H.line,suggestion:"Run `npx env-gaze --write-example` to generate a documented .env.example.",suggestionZh:"\u8FD0\u884C `npx env-gaze --write-example` \u4E00\u952E\u751F\u6210\u5B8C\u6574\u7684 .env.example\u3002"})),L&&(le="drift")}V.push({name:d,category:Xe(d,w),isPublicPrefix:w,isSystemBuiltin:W,looksSensitive:ae,hasFallbackInCode:be,fallbackValue:me,codeRefs:M,reachedByClient:Te,surfaces:y,status:le,typoCandidate:ne,typoTargetOf:b.get(d)})}let D={critical:0,warning:1,info:2};R.sort((d,M)=>D[d.severity]-D[M.severity]);let E={leak:0,typo:1,drift:2,zombie:3,healthy:4};V.sort((d,M)=>E[d.status]-E[M.status]||d.name.localeCompare(M.name));let k=R.filter(d=>d.severity==="critical").length,N=R.filter(d=>d.severity==="warning").length,K=R.filter(d=>d.severity==="info").length,X=o.length*22+(k-o.length)*16+Math.min(N*5,35)+Math.min(K*2,10),z=Math.max(0,Math.min(100,100-X)),Y=Math.max(1,Math.round(performance.now()-a));return{projectName:n.projectName??Bt(t),scannedAt:new Date().toISOString(),durationMs:Y,stats:{filesScanned:r.length,configFilesScanned:s.configFilesCount,totalEnvVars:V.length,leakCount:o.length,criticalCount:k,warningCount:N,infoCount:K,activeSurfaces:s.activeSurfaces},healthScore:z,grade:Ot(z),gitignoreStatus:s.gitignoreStatus,files:r,leaks:o,matrix:V,issues:R,generated:{dotenvExample:Ke(V),zodSchema:Ye(V),t3EnvSchema:qe(V),turboPatch:Je(h)}}}function Bt(e){let n=e.find(a=>a.path==="package.json");if(n)try{let a=JSON.parse(n.content);if(a.name)return a.name}catch{}return"workspace"}var Ft=`
+attribute vec2 aPos;
+varying vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  vUv.y = 1.0 - vUv.y;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}
+`,Ut=`
+precision highp float;
+varying vec2 vUv;
+
+uniform sampler2D uSceneTex;
+uniform sampler2D uFleshTex;
+uniform vec2 uResolution;
+uniform vec2 uMouse;
+uniform float uTime;
+uniform float uInfestation;
+uniform float uShock;
+uniform float uHeartbeat;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = rot * p * 2.04 + vec2(1.7, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+// Cover-fit UV mapping for 16:9 textures
+vec2 coverUv(vec2 uv, vec2 res) {
+  float screenAspect = res.x / max(1.0, res.y);
+  float texAspect = 16.0 / 9.0;
+  vec2 outUv = uv;
+  if (screenAspect > texAspect) {
+    float scale = texAspect / screenAspect;
+    outUv.y = (uv.y - 0.5) * scale + 0.5;
+  } else {
+    float scale = screenAspect / texAspect;
+    outUv.x = (uv.x - 0.5) * scale + 0.5;
+  }
+  return clamp(outUv, 0.001, 0.999);
+}
+
+void main() {
+  // Violent whole-screen convulsion, seismic lurch & organic heave when infected or shocked!
+  float frenzy = uInfestation * 0.95 + uShock * 1.65;
+  float convulseLurch = pow(uHeartbeat, 2.0) * uInfestation;
+  vec2 shake = vec2(
+    sin(uTime * 53.0) * cos(uTime * 37.0) + sin(uTime * 11.0) * 0.65,
+    cos(uTime * 59.0) * sin(uTime * 31.0) + cos(uTime * 9.3) * 0.65
+  ) * (uShock * 0.028 + convulseLurch * 0.011 + uInfestation * 0.0032);
+
+  // Whole-screen breathing & twisting spatial warp so the entire viewport visibly heaves!
+  vec2 centeredRaw = vUv - 0.5;
+  float twistAngle = sin(uTime * 2.3 + length(centeredRaw) * 4.0) * (0.032 * uInfestation + 0.07 * uShock);
+  float ca = cos(twistAngle);
+  float sa = sin(twistAngle);
+  vec2 twistedUv = mat2(ca, -sa, sa, ca) * (centeredRaw * (1.0 - convulseLurch * 0.042)) + 0.5;
+
+  vec2 uv = twistedUv + shake;
+  vec2 baseUv = coverUv(uv, uResolution);
+
+  // Cursor flesh-bulge repulsion/writhing distortion
+  vec2 toMouse = uv - uMouse;
+  toMouse.x *= uResolution.x / max(1.0, uResolution.y);
+  float mDist = length(toMouse);
+  float mBulge = exp(-mDist * 4.6) * (0.038 * uInfestation);
+
+  // 1. Sample underlying calm seascape painting (with violent chromatic tear during outbreak!)
+  float chroma = uShock * 0.022 + uInfestation * (0.0035 + 0.006 * uHeartbeat);
+  vec2 sceneWarp = vec2(
+    noise(baseUv * 10.0 + uTime * 2.6) - 0.5,
+    noise(baseUv * 10.0 - uTime * 2.3 + 4.0) - 0.5
+  ) * (uInfestation * 0.034 + uShock * 0.055);
+
+  float sr = texture2D(uSceneTex, clamp(baseUv + sceneWarp + vec2(chroma, 0.0), 0.001, 0.999)).r;
+  float sg = texture2D(uSceneTex, clamp(baseUv + sceneWarp, 0.001, 0.999)).g;
+  float sb = texture2D(uSceneTex, clamp(baseUv + sceneWarp - vec2(chroma, 0.0), 0.001, 0.999)).b;
+  vec3 sceneCol = vec3(sr, sg, sb);
+
+  if (uInfestation <= 0.002) {
+    gl_FragColor = vec4(sceneCol, 1.0);
+    return;
+  }
+
+  // 2. Domain-warped organic biomass takeover mask (erupts from borders & tears until 100% of screen is devoured!)
+  vec2 centered = uv - 0.5;
+  float edgeBias = dot(centered, centered) * 1.65;
+
+  vec2 q = vec2(
+    fbm(baseUv * 4.2 + vec2(uTime * 0.42, -uTime * 0.35)),
+    fbm(baseUv * 4.2 + vec2(-uTime * 0.38, uTime * 0.46) + 5.2)
+  );
+  float organicField = fbm(baseUv * 5.8 + q * 2.6 - uTime * 0.28);
+
+  // Calibrated so at uInfestation >= 0.88 the ENTIRE viewport (edges + dead center) is completely engulfed in writhing flesh!
+  float growthSignal = organicField * 0.72 + edgeBias * 0.58 + 0.14 + uHeartbeat * 0.06 * uInfestation;
+  float threshold = 1.18 - uInfestation * 1.34;
+  float fleshMask = smoothstep(threshold - 0.10, threshold + 0.05, growthSignal);
+
+  // 3. Frenzied Triple-Entangled Writhing Flesh & Sinew Sampling
+  float throb = 1.0 - uHeartbeat * 0.055 * uInfestation;
+  vec2 writhe1 = vec2(
+    sin(baseUv.y * 15.0 + uTime * 5.2 + q.x * 8.5),
+    cos(baseUv.x * 14.0 - uTime * 4.8 + q.y * 8.5)
+  ) * (0.036 + 0.028 * frenzy);
+
+  vec2 writhe2 = vec2(
+    cos(baseUv.y * 24.0 - uTime * 7.4 + organicField * 9.0),
+    sin(baseUv.x * 22.0 + uTime * 6.9 - organicField * 9.0)
+  ) * (0.026 + 0.014 * uHeartbeat);
+
+  vec2 fleshUv1 = fract((baseUv - 0.5) * throb + 0.5 + writhe1 - toMouse * mBulge);
+  vec2 fleshUv2 = fract(baseUv * 1.45 - writhe2 + vec2(uTime * 0.055, -uTime * 0.042));
+
+  vec3 tex1 = texture2D(uFleshTex, fleshUv1).rgb;
+  vec3 tex2 = texture2D(uFleshTex, fleshUv2).rgb;
+
+  // Entangle counter-writhing muscle bundles & deep arterial crevices
+  float sinewCrevice = smoothstep(0.22, 0.68, abs(q.x - q.y) * 2.4);
+  vec3 fleshCol = mix(tex1, tex2 * vec3(1.24, 0.66, 0.66), 0.46);
+  fleshCol *= mix(0.52, 1.18, sinewCrevice);
+
+  // Wet glistening mucus specular highlights & violent arterial blood surge!
+  float ridge = smoothstep(0.42, 0.76, fbm(fleshUv1 * 18.0 + writhe2 * 10.0 + uTime * 2.1));
+  float wetSpec = pow(ridge, 3.2) * (0.62 + 0.55 * uHeartbeat);
+  fleshCol *= vec3(1.06 + uHeartbeat * 0.42, 0.80, 0.80);
+  fleshCol += vec3(0.52, 0.07, 0.06) * uHeartbeat * uInfestation * 0.52;
+  fleshCol += vec3(0.94, 0.72, 0.70) * wetSpec * 0.48;
+
+  // Thick raised fleshy leading-edge lip & dark blood shadow cast onto the painting underneath!
+  float shadowEdge = smoothstep(threshold - 0.18, threshold - 0.02, growthSignal) * (1.0 - fleshMask);
+  sceneCol *= (1.0 - shadowEdge * 0.85);
+  sceneCol = mix(sceneCol, vec3(0.26, 0.015, 0.02), uInfestation * 0.48);
+
+  float rimLip = smoothstep(0.04, 0.45, fleshMask) * (1.0 - smoothstep(0.55, 0.97, fleshMask));
+  fleshCol += vec3(0.66, 0.06, 0.05) * rimLip * 1.45;
+
+  vec3 finalCol = mix(sceneCol, fleshCol, fleshMask);
+
+  // Throbbing claustrophobic arterial vignette around screen borders
+  float vig = dot(centered, centered) * 2.35;
+  finalCol = mix(finalCol, vec3(0.12, 0.005, 0.01), clamp(vig * uInfestation * 0.62, 0.0, 0.76));
+
+  // Blinding crimson nerve flash during violent outbreak shock
+  finalCol += vec3(0.52, 0.04, 0.05) * uShock * 0.75;
+
+  gl_FragColor = vec4(finalCol, 1.0);
+}
+`;function Qe(e,n,a){let t=e.createShader(n);if(e.shaderSource(t,a),e.compileShader(t),!e.getShaderParameter(t,e.COMPILE_STATUS)){let r=e.getShaderInfoLog(t);throw e.deleteShader(t),new Error(`WebGL shader error: ${r}`)}return t}function Dt(e,n,a){let t=e.createTexture();e.bindTexture(e.TEXTURE_2D,t),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,1,1,0,e.RGBA,e.UNSIGNED_BYTE,new Uint8Array([10,8,9,255]));let r=new Image;return r.onload=()=>{e.bindTexture(e.TEXTURE_2D,t),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,e.RGBA,e.UNSIGNED_BYTE,r),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,a),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,a)},r.src=n,t}function et(e,n,a){let t=e.getContext("webgl")||e.getContext("experimental-webgl");if(!t)return null;let r=Qe(t,t.VERTEX_SHADER,Ft),s=Qe(t,t.FRAGMENT_SHADER,Ut),o=t.createProgram();t.attachShader(o,r),t.attachShader(o,s),t.linkProgram(o),t.useProgram(o);let i=t.createBuffer();t.bindBuffer(t.ARRAY_BUFFER,i),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),t.STATIC_DRAW);let p=t.getAttribLocation(o,"aPos");t.enableVertexAttribArray(p),t.vertexAttribPointer(p,2,t.FLOAT,!1,0,0);let c=Dt(t,n,t.CLAMP_TO_EDGE),u=Vt(t,a),l=t.getUniformLocation(o,"uSceneTex"),_=t.getUniformLocation(o,"uFleshTex"),x=t.getUniformLocation(o,"uResolution"),A=t.getUniformLocation(o,"uMouse"),S=t.getUniformLocation(o,"uTime"),I=t.getUniformLocation(o,"uInfestation"),R=t.getUniformLocation(o,"uShock"),Z=t.getUniformLocation(o,"uHeartbeat"),$=()=>{let V=Math.min(window.devicePixelRatio||1,2),h=Math.max(1,Math.floor(window.innerWidth*V)),b=Math.max(1,Math.floor(window.innerHeight*V));(e.width!==h||e.height!==b)&&(e.width=h,e.height=b,e.style.width=`${window.innerWidth}px`,e.style.height=`${window.innerHeight}px`),t.viewport(0,0,e.width,e.height)};return $(),{renderFrame(V,h){t.useProgram(o),t.activeTexture(t.TEXTURE0),t.bindTexture(t.TEXTURE_2D,c),t.uniform1i(l,0),t.activeTexture(t.TEXTURE1),t.bindTexture(t.TEXTURE_2D,u),t.uniform1i(_,1),t.uniform2f(x,e.width,e.height),t.uniform2f(A,h.mouseU,h.mouseV),t.uniform1f(S,V),t.uniform1f(I,h.infestation),t.uniform1f(R,h.shock),t.uniform1f(Z,h.heartbeat),t.drawArrays(t.TRIANGLES,0,6)},resize:$,destroy(){t.deleteTexture(c),t.deleteTexture(u),t.deleteBuffer(i),t.deleteProgram(o)}}}function Vt(e,n){let a=e.createTexture();e.bindTexture(e.TEXTURE_2D,a),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,1,1,0,e.RGBA,e.UNSIGNED_BYTE,new Uint8Array([38,8,9,255]));let t=new Image;return t.onload=()=>{let r=document.createElement("canvas");r.width=1024,r.height=1024,r.getContext("2d").drawImage(t,0,0,1024,1024),e.bindTexture(e.TEXTURE_2D,a),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,e.RGBA,e.UNSIGNED_BYTE,r),e.generateMipmap(e.TEXTURE_2D),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR_MIPMAP_LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.REPEAT),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.REPEAT)},t.src=n,a}var Ie=class{ctx=null;enabled=!0;unlocked=!1;ensureCtx(){if(!this.enabled||typeof window>"u")return null;try{let n=window.AudioContext||window.webkitAudioContext;return n?(this.ctx||(this.ctx=new n),this.ctx.state==="suspended"&&this.ctx.resume(),this.unlocked=this.ctx.state==="running",this.ctx):null}catch{return null}}unlock(){let n=this.ensureCtx();return!!(n&&n.state==="running")}isUnlocked(){return!!(this.ctx&&this.ctx.state==="running")}playOutbreakRoar(){let n=this.ensureCtx();if(!n)return;let a=n.currentTime,t=n.createOscillator(),r=n.createOscillator(),s=n.createGain(),o=n.createBiquadFilter(),i=n.createGain();t.type="sawtooth",t.frequency.setValueAtTime(145,a),t.frequency.exponentialRampToValueAtTime(420,a+.22),t.frequency.exponentialRampToValueAtTime(78,a+1.25),r.type="sine",r.frequency.setValueAtTime(39,a),r.frequency.linearRampToValueAtTime(67,a+.6),s.gain.setValueAtTime(190,a),s.gain.exponentialRampToValueAtTime(30,a+1.2),o.type="bandpass",o.frequency.setValueAtTime(620,a),o.frequency.exponentialRampToValueAtTime(1450,a+.28),o.frequency.exponentialRampToValueAtTime(320,a+1.25),o.Q.value=2.4,i.gain.setValueAtTime(.001,a),i.gain.linearRampToValueAtTime(.16,a+.08),i.gain.exponentialRampToValueAtTime(.001,a+1.3),r.connect(s),s.connect(t.frequency),t.connect(o),o.connect(i),i.connect(n.destination),r.start(a),t.start(a),r.stop(a+1.32),t.stop(a+1.32);let p=n.createOscillator(),c=n.createGain();p.type="sine",p.frequency.setValueAtTime(92,a),p.frequency.exponentialRampToValueAtTime(28,a+1.1),c.gain.setValueAtTime(.22,a),c.gain.exponentialRampToValueAtTime(.001,a+1.15),p.connect(c),c.connect(n.destination),p.start(a),p.stop(a+1.18),this.playWetSquelch(.55,.14)}playEyeballSlam(){let n=this.ensureCtx();if(!n)return;let a=n.currentTime,t=n.createOscillator(),r=n.createGain();t.type="triangle",t.frequency.setValueAtTime(135,a),t.frequency.exponentialRampToValueAtTime(38,a+.16),r.gain.setValueAtTime(.15,a),r.gain.exponentialRampToValueAtTime(.001,a+.18),t.connect(r),r.connect(n.destination),t.start(a),t.stop(a+.19),this.playWetSquelch(.22,.09)}playEyeballSlashShriek(){let n=this.ensureCtx();if(!n)return;let a=n.currentTime,t=n.createOscillator(),r=n.createOscillator(),s=n.createGain(),o=n.createBiquadFilter(),i=n.createGain();t.type="sawtooth",t.frequency.setValueAtTime(680,a),t.frequency.exponentialRampToValueAtTime(210,a+.45),r.frequency.value=54,s.gain.value=140,r.connect(s),s.connect(t.frequency),o.type="bandpass",o.frequency.setValueAtTime(1200,a),o.frequency.exponentialRampToValueAtTime(420,a+.45),o.Q.value=3.2,i.gain.setValueAtTime(.13,a),i.gain.exponentialRampToValueAtTime(.001,a+.48),t.connect(o),o.connect(i),i.connect(n.destination),r.start(a),t.start(a),r.stop(a+.5),t.stop(a+.5),this.playWetSquelch(.32,.14)}playHeartbeatThump(n){let a=this.ensureCtx();if(!a||a.state!=="running"||n<.15)return;let t=a.currentTime,r=a.createOscillator(),s=a.createGain();r.type="sine",r.frequency.setValueAtTime(64,t),r.frequency.exponentialRampToValueAtTime(29,t+.14),s.gain.setValueAtTime(.11*n,t),s.gain.exponentialRampToValueAtTime(.001,t+.16),r.connect(s),s.connect(a.destination),r.start(t),r.stop(t+.17)}playWetSquelch(n,a){let t=this.ensureCtx();if(!t)return;let r=t.currentTime,s=Math.floor(t.sampleRate*n),o=t.createBuffer(1,s,t.sampleRate),i=o.getChannelData(0);for(let l=0;l<s;l++)i[l]=(Math.random()*2-1)*Math.sin(l*.04);let p=t.createBufferSource();p.buffer=o;let c=t.createBiquadFilter();c.type="bandpass",c.frequency.setValueAtTime(950,r),c.frequency.exponentialRampToValueAtTime(280,r+n),c.Q.value=4.5;let u=t.createGain();u.gain.setValueAtTime(a,r),u.gain.exponentialRampToValueAtTime(.001,r+n),p.connect(c),c.connect(u),u.connect(t.destination),p.start(r)}};var tt=[{u:.5,v:.47,r:126},{u:.25,v:.39,r:108},{u:.75,v:.42,r:112},{u:.37,v:.74,r:98},{u:.66,v:.73,r:96}],nt=[{u:.14,v:.65,r:74},{u:.86,v:.67,r:76},{u:.61,v:.21,r:70},{u:.35,v:.19,r:66},{u:.14,v:.23,r:62},{u:.86,v:.21,r:64},{u:.51,v:.82,r:68},{u:.24,v:.85,r:58},{u:.79,v:.85,r:60}];function it(e,n,a,t,r){let s=a,o=t,i=!1,p=0,c=new Ie,u=et(e,"./assets/eldritch-scene.jpg","./assets/eldritch-flesh.jpg"),l=n.getContext("2d"),_=new Image,x=!1;_.onload=()=>{x=!0},_.src="./assets/eldritch-eyeball.jpg";let A=new Image;A.src="./assets/eldritch-scene.jpg";let S=window.innerWidth,I=window.innerHeight,R=1;function Z(){S=window.innerWidth,I=window.innerHeight,R=Math.min(1.32,Math.max(.72,Math.min(S,I)/900));let g=Math.min(window.devicePixelRatio||1,2);n.width=Math.max(1,Math.floor(S*g)),n.height=Math.max(1,Math.floor(I*g)),n.style.width=`${S}px`,n.style.height=`${I}px`,l.setTransform(g,0,0,g,0,0),u?.resize()}Z(),window.addEventListener("resize",Z);let $=0,V=0,h=.85,b=!1,O=!1,C=0,D=0,E=0,k=!1,N=[],K=[],X=[],z=S*.5,Y=I*.5,d=z,M=Y,y=-10,w=!1,W={x:0,y:0};function ae(g){let m=g.leaks.length,v=be(g);return m===0&&v===0?0:m>=2?1:m===1?.94:Math.min(.88,.58+v*.12)}function be(g){let m=new Set;for(let v of g.issues)v.code!=="CLIENT_SECRET_LEAK"&&v.code!=="PUBLIC_PREFIX_SECRET"&&v.code!=="SERVER_ONLY_VIOLATION"&&m.add(v.envName);return m.size}function me(g,m){let v=[],f=new Map(N.filter(F=>!F.rupturing).map(F=>[F.id,F])),T=0;g.leaks.forEach((F,oe)=>{let P=tt[oe%tt.length],Q=`leak:${F.id}:${F.envName}`,ee=`${Q}:main`,he=f.get(ee);he&&!m?(he.leak=F,v.push(he)):(v.push({id:ee,groupKey:Q,isParasiteBud:!1,leak:F,issue:null,u:P.u,v:P.v,baseRadius:P.r,spawnDelaySec:m?.32+T*.16:.05,emergence:m?0:1,slammedGlass:!m,lookX:0,lookY:0,targetLookX:0,targetLookY:0,saccadeTimer:Math.random()*20,rollAngle:(oe-1)*.12,rupturing:!1,ruptureProgress:0}),T++),(g.leaks.length===1?[{du:-.095,dv:.072,rScale:.48},{du:.098,dv:-.068,rScale:.44},{du:-.22,dv:-.14,rScale:.62},{du:.23,dv:.15,rScale:.58}]:[{du:-.088,dv:.072,rScale:.46},{du:.092,dv:-.066,rScale:.4},{du:.078,dv:.086,rScale:.34}]).forEach((G,q)=>{let j=`${Q}:bud:${q}`,te=f.get(j);te&&!m?(te.leak=F,v.push(te)):(v.push({id:j,groupKey:Q,isParasiteBud:!0,leak:F,issue:null,u:Math.min(.92,Math.max(.08,P.u+G.du)),v:Math.min(.9,Math.max(.1,P.v+G.dv)),baseRadius:P.r*G.rScale,spawnDelaySec:m?.48+T*.12:.08,emergence:m?0:1,slammedGlass:!m,lookX:0,lookY:0,targetLookX:0,targetLookY:0,saccadeTimer:Math.random()*25,rollAngle:q===0?-.35:.42,rupturing:!1,ruptureProgress:0}),T++)})});let B=g.issues.filter(F=>F.code!=="CLIENT_SECRET_LEAK"&&F.code!=="PUBLIC_PREFIX_SECRET"&&F.code!=="SERVER_ONLY_VIOLATION"),U=new Set,J=0;for(let F of B){if(U.has(F.envName))continue;U.add(F.envName);let oe=nt[J%nt.length];J++;let P=`iss:${F.envName}`,Q=`${P}:main`,ee=f.get(Q);ee&&!m?(ee.issue=F,v.push(ee)):(v.push({id:Q,groupKey:P,isParasiteBud:!1,leak:null,issue:F,u:oe.u,v:oe.v,baseRadius:oe.r,spawnDelaySec:m?.45+T*.13:.06,emergence:m?0:1,slammedGlass:!m,lookX:0,lookY:0,targetLookX:0,targetLookY:0,saccadeTimer:Math.random()*24,rollAngle:(J%3-1)*.18,rupturing:!1,ruptureProgress:0}),T++)}for(let F of N)F.rupturing&&v.push(F);N=v,D=ae(g)}function Te(){V=0,h=.78,C=0,b=!1,me(s,!0)}ae(s)>0?Te():me(s,!1);function Ee(g,m,v){for(let f=0;f<v;f++){let T=Math.random()*Math.PI*2,B=1.2+Math.random()*9.5,U=f%3===0;K.push({x:g+(Math.random()-.5)*26,y:m+(Math.random()-.5)*26,vx:U?(Math.random()-.5)*.6:Math.cos(T)*B,vy:U?.35+Math.random()*.9:Math.sin(T)*B,r:U?3.5+Math.random()*7.5:2+Math.random()*4.5,trailLen:0,alpha:.94,onGlass:U})}}function ke(g){if(C<.08)return;let m=N.filter(v=>v.emergence>.08&&!v.rupturing);l.save();for(let v=0;v<m.length;v++){let f=m[v],T=f.u*S,B=f.v*I;if(!f.isParasiteBud){let U=f.u<.5?-30:S+30,J=f.v<.5?-30:I+30;ye(T,B,U,B+(f.v-.5)*180,14*R*f.emergence,g,v),ye(T,B,T+(f.u-.5)*190,J,11*R*f.emergence,g,v+7)}for(let U=v+1;U<m.length;U++){let J=m[U],F=J.u*S,oe=J.v*I,P=Math.hypot(F-T,oe-B);if(P<340*R){let Q=Math.min(f.emergence,J.emergence)*(1-P/(340*R));ye(T,B,F,oe,(4+Q*12)*R,g,v*13+U)}}}l.restore()}function ye(g,m,v,f,T,B,U){if(T<.8)return;let J=(g+v)*.5,F=(m+f)*.5,oe=Math.sin($*8.5+U)*(10+E*28)+Math.cos($*14+U*1.7)*4,P=22+B*10,Q=J+oe,ee=F+P;l.beginPath(),l.moveTo(g,m),l.quadraticCurveTo(Q,ee,v,f),l.strokeStyle="rgba(34, 5, 6, 0.88)",l.lineWidth=T*(1+B*.14),l.lineCap="round",l.stroke(),l.beginPath(),l.moveTo(g,m),l.quadraticCurveTo(Q,ee,v,f),l.strokeStyle="rgba(118, 18, 20, 0.82)",l.lineWidth=T*.58,l.stroke(),l.beginPath(),l.moveTo(g,m-T*.15),l.quadraticCurveTo(Q,ee-T*.18,v,f-T*.15),l.strokeStyle=`rgba(226, 152, 146, ${(.28+B*.25).toFixed(2)})`,l.lineWidth=Math.max(1,T*.16),l.stroke()}function Pe(g){let m=$-y>.45,v=N.slice().sort((f,T)=>f.baseRadius-T.baseRadius);for(let f of v){if(f.rupturing){if(f.ruptureProgress+=.075,f.ruptureProgress>=1){let G=N.indexOf(f);G>=0&&N.splice(G,1);continue}}else{let G=V-h-f.spawnDelaySec;if(G<=0)continue;let q=f.emergence,j=Math.min(1,G/.26);f.emergence=j<.7?j/.7*1.16:1.16-(j-.7)/.3*.16,!f.slammedGlass&&q<.85&&f.emergence>=.85&&(f.slammedGlass=!0,E=Math.min(1,E+(f.isParasiteBud?.16:.38)),c.playEyeballSlam(),Ee(f.u*S,f.v*I,f.isParasiteBud?5:12))}let T=f.u*S+(Math.random()-.5)*(E*18+g*2.8),B=f.v*I+(Math.random()-.5)*(E*18+g*2.8),U=Math.hypot(z-T,Y-B),J=f.baseRadius*R,F=!f.rupturing&&U<J*1.35?1+(1-U/(J*1.35))*.16:1,oe=f.rupturing?1-f.ruptureProgress:1,P=J*f.emergence*F*oe;if(P<3)continue;if(f.saccadeTimer--,f.saccadeTimer<=0){f.saccadeTimer=m?14+Math.random()*35:4+Math.random()*11;let G=(Math.random()-.5)*.09,q=(Math.random()-.5)*.09;if(m)f.targetLookX=G*.6,f.targetLookY=q*.6;else{let j=z-T,te=Y-B,se=Math.max(1,Math.hypot(j,te)),ce=Math.min(.46,se/(S*.42));f.targetLookX=j/se*ce+G,f.targetLookY=te/se*ce+q}}f.lookX+=(f.targetLookX-f.lookX)*.34,f.lookY+=(f.targetLookY-f.lookY)*.34,l.save(),l.translate(T,B);let Q=P*1.24,ee=l.createRadialGradient(0,0,P*.78,0,0,Q*1.15);ee.addColorStop(0,"#0a0102"),ee.addColorStop(.55,"#47090b"),ee.addColorStop(.82,"rgba(92, 14, 16, 0.85)"),ee.addColorStop(1,"rgba(20, 2, 3, 0)"),l.beginPath();let he=18;for(let G=0;G<=he;G++){let q=Math.PI*2*G/he,j=1+Math.sin(q*5+$*6+f.rollAngle*10)*.08+g*.04,te=Math.cos(q)*Q*j,se=Math.sin(q)*Q*j;G===0?l.moveTo(te,se):l.lineTo(te,se)}if(l.closePath(),l.fillStyle=ee,l.fill(),l.strokeStyle=`rgba(186, 56, 52, ${(.52+g*.25).toFixed(2)})`,l.lineWidth=Math.max(1.5,P*.055),l.stroke(),l.save(),l.beginPath(),l.arc(0,0,P,0,Math.PI*2),l.closePath(),l.clip(),l.fillStyle="#140505",l.fillRect(-P,-P,P*2,P*2),x){let G=f.lookX*P*.72,q=f.lookY*P*.72;l.save(),l.translate(G,q),l.rotate(f.rollAngle+Math.sin($*19+P)*.015);let te=1-Math.hypot(f.lookX,f.lookY)*.18,se=Math.atan2(f.lookY,f.lookX);l.rotate(se),l.scale(te,1),l.rotate(-se);let ce=P*2.38;l.drawImage(_,-ce*.5,-ce*.5,ce,ce),l.restore()}let Se=l.createRadialGradient(f.lookX*P*.2,f.lookY*P*.2,P*.52,0,0,P*1.02);if(Se.addColorStop(0,"rgba(0, 0, 0, 0)"),Se.addColorStop(.74,"rgba(58, 6, 8, 0.36)"),Se.addColorStop(1,"rgba(8, 1, 2, 0.92)"),l.fillStyle=Se,l.fillRect(-P,-P,P*2,P*2),l.restore(),f.emergence>.84&&!f.rupturing){let G=f.lookX*P*.38,q=f.lookY*P*.38,j=P*(.56+g*.048),te=l.createRadialGradient(G,q,j*.18,G,q,j*1.85);te.addColorStop(0,"rgba(242, 214, 206, 0.16)"),te.addColorStop(.58,"rgba(215, 178, 172, 0.09)"),te.addColorStop(1,"rgba(255, 255, 255, 0)"),l.fillStyle=te,l.beginPath(),l.arc(G,q,j*1.85,0,Math.PI*2),l.fill(),l.beginPath(),l.ellipse(G,q,j*1.08,j*.98,f.rollAngle,0,Math.PI*2),l.strokeStyle=`rgba(175, 38, 36, ${(.32+g*.16).toFixed(2)})`,l.lineWidth=Math.max(1.8,P*.042),l.stroke(),l.beginPath(),l.ellipse(G,q,j,j*.91,f.rollAngle,0,Math.PI*2),l.strokeStyle="rgba(255, 236, 228, 0.36)",l.lineWidth=Math.max(1.4,P*.028),l.stroke();for(let se=0;se<5;se++){let ce=f.rollAngle+se*1.25+.4,at=G+Math.cos(ce)*j*.98,lt=q+Math.sin(ce)*j*.9;l.beginPath(),l.arc(at,lt,Math.max(1.1,P*.022),0,Math.PI*2),l.fillStyle="rgba(255, 240, 235, 0.38)",l.fill()}l.beginPath(),l.ellipse(G-j*.34,q-j*.32,j*.24,j*.1,-.55,0,Math.PI*2),l.fillStyle="rgba(255, 250, 246, 0.48)",l.fill()}l.restore()}}function ne(){for(let g=K.length-1;g>=0;g--){let m=K[g];if(m.onGlass?(m.y+=m.vy,m.trailLen=Math.min(75,m.trailLen+m.vy),m.alpha-=.0045):(m.x+=m.vx,m.y+=m.vy,m.vx*=.92,m.vy=m.vy*.92+.22,m.alpha-=.026),m.alpha<=.02||m.y>I+90){K.splice(g,1);continue}if(l.save(),l.globalAlpha=m.alpha,m.onGlass&&m.trailLen>2){let v=l.createLinearGradient(m.x,m.y-m.trailLen,m.x,m.y);v.addColorStop(0,"rgba(65, 4, 6, 0)"),v.addColorStop(1,"rgba(125, 10, 14, 0.88)"),l.strokeStyle=v,l.lineWidth=m.r*1.1,l.lineCap="round",l.beginPath(),l.moveTo(m.x,m.y-m.trailLen),l.lineTo(m.x,m.y),l.stroke()}l.beginPath(),l.arc(m.x,m.y,m.r,0,Math.PI*2),l.fillStyle="#6e090d",l.fill(),l.restore()}if(X.length>0){for(let g=X.length-1;g>=0;g--)X[g].life-=.09,X[g].life<=0&&X.splice(g,1);if(X.length>=2){l.save(),l.lineCap="round";for(let g=1;g<X.length;g++){let m=X[g-1],v=X[g];l.beginPath(),l.moveTo(m.x,m.y),l.lineTo(v.x,v.y),l.strokeStyle=`rgba(255, 232, 214, ${(v.life*.92).toFixed(2)})`,l.shadowColor="#ff3b30",l.shadowBlur=14,l.lineWidth=v.life*4.2,l.stroke()}l.restore()}}}function le(g,m){let v=N.filter(f=>!f.rupturing&&f.emergence>.35).sort((f,T)=>T.baseRadius-f.baseRadius);for(let f of v){let T=f.u*S,B=f.v*I,U=f.baseRadius*R*f.emergence;if(Math.hypot(g-T,m-B)<=U*1.08)return f}return null}function L(g){if(g.rupturing)return;for(let f of N)f.groupKey===g.groupKey&&!f.rupturing&&(f.rupturing=!0,Ee(f.u*S,f.v*I,f.isParasiteBud?14:36));E=.92,c.playEyeballSlashShriek(),r.onHoverEye(null);let m=g.leak,v=g.issue;window.setTimeout(()=>{i||(m?r.onDestroyLeak(m):v&&r.onDestroyIssue(v))},150)}function H(g,m,v,f){if(!(Math.hypot(v-g,f-m)<8))for(let T of N){if(T.rupturing||T.emergence<.35)continue;let B=T.u*S,U=T.v*I,J=T.baseRadius*R*T.emergence*.95;if(rt(B,U,g,m,v,f)<=J){L(T);return}}}function rt(g,m,v,f,T,B){let U=(T-v)*(T-v)+(B-f)*(B-f);if(U===0)return Math.hypot(g-v,m-f);let J=Math.max(0,Math.min(1,((g-v)*(T-v)+(m-f)*(B-f))/U));return Math.hypot(g-(v+J*(T-v)),m-(f+J*(B-f)))}let Ne=g=>{let m=!c.isUnlocked();c.unlock(),m&&O&&C>.2&&(O=!1,c.playOutbreakRoar()),w=!0,z=g.clientX,Y=g.clientY,d=z,M=Y,W={x:z,y:Y},X.push({x:z,y:Y,life:1})},Me=g=>{if(d=z,M=Y,z=g.clientX,Y=g.clientY,y=$,w){X.push({x:z,y:Y,life:1}),H(d,M,z,Y);return}let m=le(z,Y);if(n.style.cursor=m?"crosshair":"default",!m){r.onHoverEye(null);return}let v=o==="zh";if(m.leak){let f=m.leak.chain.map(T=>`${T.file}:${T.line}`).join(" \u2192 ");r.onHoverEye({screenX:z,screenY:Y,title:`\u2623 ${m.leak.envName}`,detail:f,hint:v?"\u6325\u5200\u5212\u7834\u6216\u70B9\u51FB\u523A\u7A7F\u6B64\u5DE8\u773C \u2500\u2500 \u5F3A\u884C\u65A9\u65AD\u524D\u7AEF\u5BC6\u94A5\u6CC4\u6F0F\u5E76\u91CD\u6784\u771F\u5B9E TS \u6E90\u7801\uFF01":"Slash across or click to gouge out \u2014 severs client leak & refactors real TS code!"})}else m.issue&&r.onHoverEye({screenX:z,screenY:Y,title:`\u26A0 ${m.issue.envName}`,detail:v?m.issue.titleZh:m.issue.title,hint:v?"\u6325\u5200\u5212\u7834\u6216\u70B9\u51FB\u78BE\u788E\u6B64\u773C\u7403 \u2500\u2500 \u73B0\u573A\u8865\u9F50\u771F\u5B9E\u914D\u7F6E\u6587\u4EF6 / \u4FEE\u6B63\u62FC\u5199\u9519\u8BEF\uFF01":"Slash across or click to crush \u2014 patches real config file / fixes typo!"})},Oe=()=>{if(w&&(w=!1,Math.hypot(z-W.x,Y-W.y)<10)){let g=le(z,Y);g&&L(g)}},Be=g=>{let m=le(g.clientX,g.clientY);m?.leak?r.onInspectFile(m.leak.clientEntryFile):m?.issue?.file&&r.onInspectFile(m.issue.file)},Fe=g=>g.preventDefault();n.addEventListener("mousedown",Ne),window.addEventListener("mousemove",Me),window.addEventListener("mouseup",Oe),n.addEventListener("dblclick",Be),n.addEventListener("contextmenu",Fe);function Ue(){if(i)return;let g=.016;$+=g,V+=g,D>0&&V>=h?(b||(b=!0,E=1,c.isUnlocked()?c.playOutbreakRoar():(c.playOutbreakRoar(),O=!0)),C+=(D-C)*.068):D===0&&(C+=(0-C)*.075,C<.003&&(C=0)),E=Math.max(0,E-.028);let m=1.45+C*.75,v=$*m%1,f=Math.exp(-Math.pow((v-.12)*16,2)),T=Math.exp(-Math.pow((v-.29)*18,2))*.72,B=Math.min(1,f+T),U=v>=.1&&v<=.16;U&&!k&&C>.25&&c.playHeartbeatThump(C),k=U,u?u.renderFrame($,{infestation:C,shock:E,heartbeat:B,mouseU:z/Math.max(1,S),mouseV:Y/Math.max(1,I)}):A.complete&&l.drawImage(A,0,0,S,I),u&&l.clearRect(0,0,S,I),ke(B),Pe(B),ne(),p=window.requestAnimationFrame(Ue)}return p=window.requestAnimationFrame(Ue),{updateReport(g,m,v=!1){let f=D;s=g,o=m;let T=ae(g);v||f<=.02&&T>.1?(V=0,h=v?.45:.05,b=!1,me(g,!0)):me(g,!1)},retriggerOutbreak(){Te()},setAudioEnabled(g){c.enabled=g,g&&c.unlock()},destroy(){i=!0,window.cancelAnimationFrame(p),window.removeEventListener("resize",Z),n.removeEventListener("mousedown",Ne),window.removeEventListener("mousemove",Me),window.removeEventListener("mouseup",Oe),n.removeEventListener("dblclick",Be),n.removeEventListener("contextmenu",Fe),u?.destroy()}}}function Le(e){return e.map(n=>({path:n.path,content:n.content}))}function ie(e){return e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function ot(e){if(/(?:^|\/)(?:node_modules|\.git|\.next|\.nuxt|dist|build|out|coverage|\.turbo|\.venv|__pycache__)\//.test(e))return!1;let n=e.split("/").pop()??e;return!!(ve(e)||n==="package.json"||n==="tsconfig.json"||n==="jsconfig.json"||n===".gitignore"||n==="turbo.json"||n==="vercel.json"||n==="wrangler.toml"||n==="netlify.toml"||n==="index.html"||/^\.env(?:\.[A-Za-z0-9_-]+)?$/.test(n)||/^(?:docker-compose|compose)(?:\.[A-Za-z0-9_-]+)?\.ya?ml$/i.test(n)||/^Dockerfile(?:\.[A-Za-z0-9_-]+)?$/i.test(n)||/^\.github\/workflows\/.+\.ya?ml$/i.test(e))}function zt(e){let n=e.path.split("/").pop()??e.path;if(/^\.env\.(?:example|sample|template|defaults|dist)$/i.test(n)||!/^\.env(?:\.[A-Za-z0-9_-]+)?$/.test(n))return e;let t=e.content.split(/\r?\n/).map(r=>{let s=r.match(/^(\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*)(.*)$/);if(!s)return r;let o=s[3].trim().replace(/^['"]|['"]$/g,""),i=fe(s[2],o);return i.isPlaceholder||!i.hasValue?r:`${s[1]}"${i.maskedPreview} [REDACTED]"`});return{path:e.path,content:t.join(`
+`)}}function re(e,n,a){if(a==="dotenv-example"||a==="dotenv"){let t=a==="dotenv-example"?".env.example":".env",r=e.find(o=>a==="dotenv-example"?/^\.env\.(?:example|sample|template)$/i.test(o.path.split("/").pop()??""):o.path===".env"),s=n.startsWith("NEXT_PUBLIC_")||n.startsWith("VITE_")?"http://localhost:3000":`your_${n.toLowerCase()}_here`;return r?new RegExp(`^\\s*${n}\\s*=`,"m").test(r.content)||(r.content=`${r.content.trimEnd()}
+${n}=${s}
+`):e.push({path:t,content:`${n}=${s}
+`}),!0}if(a==="docker"){let t=e.find(r=>/^(?:docker-compose|compose).*\.ya?ml$/i.test(r.path.split("/").pop()??""));if(t)return t.content.includes("environment:")?t.content=t.content.replace(/(environment:\s*\r?\n)(\s*-\s*|\s+[A-Za-z_])/,(r,s,o)=>{let i=o.match(/^\s*/)?.[0]??"      ";return o.trimStart().startsWith("-")?`${s}${i}- ${n}=\${${n}}
+${o}`:`${s}${i}${n}: \${${n}}
+${o}`}):t.content=`${t.content.trimEnd()}
+    environment:
+      - ${n}=\${${n}}
+`,!0}if(a==="github-actions"){let t=e.find(r=>/^\.github\/workflows\/.+\.ya?ml$/i.test(r.path));if(t){let r=n.startsWith("NEXT_PUBLIC_")||n.startsWith("VITE_")?`\${{ vars.${n} }}`:`\${{ secrets.${n} }}`;return/^\s*env:\s*$/m.test(t.content)?t.content=t.content.replace(/^(\s*)env:\s*\r?\n/m,(s,o)=>`${s}${o}  ${n}: ${r}
+`):t.content=`${t.content.trimEnd()}
+    env:
+      ${n}: ${r}
+`,!0}}if(a==="turborepo"){let t=e.find(r=>r.path.endsWith("turbo.json"));if(t)try{let r=t.content.replace(/,\s*([}\]])/g,"$1"),s=JSON.parse(r),o=new Set(s.globalEnv??[]);return o.add(n),s.globalEnv=Array.from(o),t.content=`${JSON.stringify(s,null,2)}
+`,!0}catch{}}return!1}function Gt(e,n){if(n.kind==="public-prefix-secret"){let s=n.envName.replace(/_SECRET_KEY$/i,"_PUBLISHABLE_KEY").replace(/_PRIVATE_KEY$/i,"_PUBLIC_KEY").replace(/_SECRET$/i,"_PUBLIC_ID"),o=s===n.envName?`${n.envName}_PUBLIC`:s;for(let i of e)i.content.includes(n.envName)&&(i.content=i.content.split(n.envName).join(o));return re(e,o,"dotenv-example"),re(e,o,"docker"),re(e,o,"github-actions"),n.clientEntryFile}if(n.kind==="direct-client-access"){let s=e.find(o=>o.path===n.clientEntryFile);if(s){let o=`NEXT_PUBLIC_${n.envName}`;s.content=s.content.split(n.envName).join(o),re(e,o,"dotenv-example"),re(e,o,"docker"),re(e,o,"github-actions")}return n.clientEntryFile}let a=e.find(s=>s.path==="src/utils/prompt-formatter.ts"),t=e.find(s=>s.path==="src/lib/openai.ts");if(a&&t&&n.secretSourceFile==="src/lib/openai.ts"&&a.content.includes("from '@/lib/openai'"))return e.some(s=>s.path==="src/utils/pricing-math.ts")||e.push({path:"src/utils/pricing-math.ts",content:`export type AiModelId = 'gpt-4.1' | 'claude-4-sonnet';
+
+export function estimatePromptCost(tokens: number, model: AiModelId): number {
+  return model === 'gpt-4.1' ? tokens * 0.00001 : tokens * 0.000015;
+}
+`}),a.content=`import { estimatePromptCost, type AiModelId } from '@/utils/pricing-math';
+
+export function formatTokenBadge(tokens: number, model: AiModelId): string {
+  const usd = estimatePromptCost(tokens, model);
+  return \`\${tokens} tok (~$\${usd.toFixed(4)})\`;
+}
+`,t.content.includes("'server-only'")||(t.content=`import 'server-only';
+${t.content}`),a.path;let r=e.find(s=>s.path===n.secretSourceFile);if(r&&!r.content.includes("'server-only'")&&(r.content=`import 'server-only';
+${r.content}`),n.chain.length>=2){let s=n.chain[n.chain.length-2],o=e.find(i=>i.path===s.file);if(o)return o.content=o.content.replace(/\bimport\s+(?!type\b)(\{[^}]+\}|\*\s+as\s+\w+|\w+)\s+from\b/g,"import type $1 from"),o.path}return n.secretSourceFile}function jt(e,n,a){let t=a.issues.filter(s=>s.envName===n.envName),r=n.file??".env.example";for(let s of t)if(s.code==="ZOMBIE_VARIABLE"){let o=new RegExp(`^.*\\b${s.envName}\\b.*(?:\\r?\\n|$)`,"gm");for(let i of e)!ve(i.path)&&i.content.includes(s.envName)&&(i.content=i.content.replace(o,""),r=i.path)}else if(s.code==="SUSPECTED_TYPO"&&s.relatedVar&&s.file){let o=e.find(i=>i.path===s.file);o&&(o.content=o.content.split(s.envName).join(s.relatedVar),r=o.path)}else if(s.code==="UNIGNORED_ENV_SECRET"){let o=e.find(i=>i.path===".gitignore");o?o.content=`${o.content.trimEnd()}
+.env
+.env*.local
+`:e.push({path:".gitignore",content:`node_modules/
+.env
+.env*.local
+`}),r=".gitignore"}else s.code==="MISSING_IN_EXAMPLE"?(re(e,s.envName,"dotenv-example"),r=".env.example"):s.code==="MISSING_IN_TURBO"?(re(e,s.envName,"turborepo"),r="turbo.json"):s.code==="MISSING_IN_DEPLOY"&&(re(e,s.envName,"docker"),re(e,s.envName,"github-actions"),r="docker-compose.yml");return r}function st(){let e=document.getElementById("app");if(!e)return;let n=window.__ENV_GAZE_BOOTSTRAP__,a=typeof navigator<"u"&&navigator.language.toLowerCase().startsWith("zh"),t=_e[0],r=Le(n?n.files:t.files),s=n?n.projectName:"acme-ai-copilot",o=n?n.initialReport:$e(r,{projectName:s}),i={lang:a?"zh":"en",soundEnabled:!0,mode:n?n.mode:"playground",activePresetId:n?null:t.id,projectName:o.projectName,files:r,report:o,chronicleLine:"",grimoireOpen:!1,grimoireTab:"source",activeFile:o.leaks[0]?.clientEntryFile??r.find(h=>ve(h.path))?.path??r[0]?.path??"",exportFormat:"example"},p=null,c;e.innerHTML=`
+    <div class="painting-stage">
+      <canvas id="flesh-webgl-canvas"></canvas>
+      <canvas id="eldritch-foreground-canvas"></canvas>
+    </div>
+
+    <nav class="subtle-corner-controls" id="top-whisper-nav"></nav>
+    <div class="museum-placard" id="museum-placard"></div>
+
+    <button class="astrolabe-seal-trigger" id="btn-open-grimoire">
+      <span class="astrolabe-seal-label" id="astrolabe-seal-label"></span>
+      <div class="astrolabe-disc">
+        <img src="./assets/eldritch-astrolabe.jpg" alt="Astrolabe Grimoire Seal" />
+      </div>
+    </button>
+
+    <div class="painting-whisper hidden" id="painting-whisper"></div>
+    <aside class="grimoire-drawer" id="grimoire-drawer"></aside>
+  `;let u=document.getElementById("flesh-webgl-canvas"),l=document.getElementById("eldritch-foreground-canvas"),_=document.getElementById("painting-whisper");function x(h){if(!h){_.classList.add("hidden");return}_.innerHTML=`
+      <div class="whisper-title">${ie(h.title)}</div>
+      <div class="whisper-detail">${ie(h.detail)}</div>
+      <div class="whisper-hint">${ie(h.hint)}</div>
+    `,_.classList.remove("hidden");let b=Math.min(window.innerWidth-390,Math.max(16,h.screenX+20)),O=Math.min(window.innerHeight-130,Math.max(16,h.screenY+20));_.style.left=`${b}px`,_.style.top=`${O}px`}function A(h,b=!1){i.report=$e(i.files,{projectName:i.projectName}),h!==void 0&&(i.chronicleLine=h),p?.updateReport(i.report,i.lang,b),$()}p=it(u,l,i.report,i.lang,{onHoverEye:x,onDestroyLeak:h=>{let b=Gt(i.files,h);i.activeFile=b;let O=i.lang==="zh"?`\u5DF2\u523A\u778E\u5E76\u65A9\u65AD ${h.envName} \u2500\u2500 \u771F\u5B9E\u6E90\u7801 ${b} \u5DF2\u89E3\u8026\u5E76\u65BD\u52A0 server-only \u5C01\u5370`:`Gouged out ${h.envName} breach \u2014 refactored ${b} & sealed server boundary`;A(O,!1)},onDestroyIssue:h=>{let b=jt(i.files,h,i.report);i.activeFile=b;let O=i.lang==="zh"?`\u5DF2\u78BE\u788E\u5F02\u53D8\u773C\u7403 ${h.envName} \u2500\u2500 \u914D\u7F6E\u6587\u4EF6 ${b} \u5DF2\u81EA\u52A8\u4FEE\u590D\u5BF9\u9F50`:`Crushed ${h.envName} \u2014 patched ${b}`;A(O,!1)},onInspectFile:h=>{i.files.some(b=>b.path===h)&&(i.activeFile=h,i.grimoireTab="source",i.grimoireOpen=!0,$())}});async function S(h){let b=[],O="local-project";for(let C=0;C<h.length;C++){let D=h[C],E=ue(D.webkitRelativePath||D.name),k=E.indexOf("/");k>0&&(O=E.slice(0,k));let N=k>0?E.slice(k+1):E;if(!ot(N)||D.size>512*1024)continue;let K=await D.text();K.includes("\0")||b.push(zt({path:N,content:K}))}b.length!==0&&(b.sort((C,D)=>C.path.localeCompare(D.path)),i.activePresetId=null,i.projectName=O,i.files=b,i.activeFile=b[0].path,A(i.lang==="zh"?`\u5DF2\u5C06\u672C\u5730\u9879\u76EE ${O}\uFF08${b.length} \u4EFD\u6E90\u7801\uFF09\u732E\u796D\u5165\u753B`:`Loaded local repository ${O} (${b.length} files)`,!0))}async function I(h){let O=h.trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\/tree\/[^/]+\//i,"/").replace(/\/+$/,"").split("/");if(O.length<2)return;let C=O[0],D=O[1],E=O.length>2?`${O.slice(2).join("/")}/`:"",k=E?`${C}/${D}/${E.slice(0,-1)}`:`${C}/${D}`;i.chronicleLine=i.lang==="zh"?`\u6B63\u5728\u53EC\u5524 ${k} \u8FDC\u7AEF\u4EE3\u7801...`:`Summoning ${k} from GitHub...`,$();try{let N=await fetch(`https://api.github.com/repos/${C}/${D}`);if(!N.ok)throw new Error(`HTTP ${N.status}`);let X=(await N.json()).default_branch??"main",z=await fetch(`https://api.github.com/repos/${C}/${D}/git/trees/${X}?recursive=1`);if(!z.ok)throw new Error(`Tree ${z.status}`);let d=((await z.json()).tree??[]).filter(w=>{if(w.type!=="blob"||(w.size??0)>=180*1024||E&&!w.path.startsWith(E))return!1;let W=E?w.path.slice(E.length):w.path;return ot(W)}).slice(0,65),y=(await Promise.all(d.map(async w=>{try{let W=await fetch(`https://raw.githubusercontent.com/${C}/${D}/${X}/${w.path}`);return W.ok?{path:E?w.path.slice(E.length):w.path,content:await W.text()}:null}catch{return null}}))).filter(w=>w!==null);if(y.length===0)return;i.activePresetId=null,i.projectName=k,i.files=y,i.activeFile=y[0].path,A(i.lang==="zh"?`\u5DF2\u5C06\u516C\u5F00\u4ED3\u5E93 ${k} \u6620\u5C04\u5165\u753B`:`Incarnated ${k}`,!0)}catch(N){i.chronicleLine=`GitHub Error: ${N instanceof Error?N.message:String(N)}`,$()}}function R(h){let b=_e.find(O=>O.id===h);b&&(i.activePresetId=b.id,i.projectName=b.id,i.files=Le(b.files),i.activeFile=i.files.find(O=>ve(O.path))?.path??i.files[0]?.path??"",A("",!0))}function Z(){let h=i.report;switch(i.exportFormat){case"example":return{filename:".env.example",content:h.generated.dotenvExample};case"zod":return{filename:"src/env.ts",content:h.generated.zodSchema};case"t3":return{filename:"src/env.ts",content:h.generated.t3EnvSchema};case"markdown":return{filename:"env-gaze.md",content:Ze(h)};case"sarif":return{filename:"env-gaze.sarif",content:He(h)}}}function $(){let h=i.lang==="zh",b=i.report,O=document.getElementById("top-whisper-nav");O.innerHTML=`
+      <label class="whisper-link" style="cursor:pointer;">
+        ${h?"\u732E\u796D\u672C\u5730\u9879\u76EE":"Load Local Folder"}
+        <input type="file" id="top-dir-input" webkitdirectory directory multiple class="hidden" />
+      </label>
+      <button class="whisper-link" id="btn-top-outbreak">${h?"\u91CD\u73B0\u8840\u8089\u7206\u53D1":"Trigger Outbreak"}</button>
+      <button class="whisper-link" id="btn-top-sound">${i.soundEnabled?h?"\u5636\u543C\u58F0\u6548\uFF1A\u5F00":"Audio: ON":h?"\u5636\u543C\u58F0\u6548\uFF1A\u9759":"Audio: OFF"}</button>
+      <button class="whisper-link" id="btn-top-lang">${h?"English":"\u7B80\u4F53\u4E2D\u6587"}</button>
+    `;let C=new Set(b.issues.filter(K=>K.code!=="CLIENT_SECRET_LEAK"&&K.code!=="PUBLIC_PREFIX_SECRET"&&K.code!=="SERVER_ONLY_VIOLATION").map(K=>K.envName)).size,D;b.leaks.length===0&&C===0?D=h?`\u8840\u8089\u5DF2\u5F7B\u5E95\u9000\u6563 \xB7 \u753B\u5377\u56DE\u5F52\u5B81\u9759\uFF08\u5168\u5E93 ${b.stats.totalEnvVars} \u9879\u73AF\u5883\u53D8\u91CF\u4E25\u5BC6\u5C01\u5370 \xB7 100 / A+\uFF09`:`The flesh has retreated \xB7 All ${b.stats.totalEnvVars} variables safely sealed (100 / A+)`:D=h?`\u68C0\u6D4B\u5230 ${b.leaks.length} \u5904\u524D\u7AEF\u79C1\u94A5\u6CC4\u6F0F\u4E0E ${C} \u5904\u914D\u7F6E\u7578\u53D8 \u2500\u2500 \u6309\u4F4F\u9F20\u6807\u6325\u5200\u5212\u788E\u7D27\u8D34\u5C4F\u5E55\u7684\u51DD\u89C6\u773C\u7403\u4EE5\u5F3A\u884C\u9A71\u9B54\u4FEE\u590D\u771F\u5B9E\u6E90\u7801`:`${b.leaks.length} client secret breach(es) & ${C} config anomalies \u2014 Slash or gouge the staring eyeballs to refactor real code`;let E=document.getElementById("museum-placard");E.innerHTML=`
+      <div class="placard-title">ENV-GAZE &nbsp;\xB7&nbsp; ${ie(b.projectName)}</div>
+      <div class="placard-state">${ie(D)}</div>
+      ${i.chronicleLine?`<div class="placard-chronicle">\u300C${ie(i.chronicleLine)}\u300D</div>`:""}
+    `;let k=document.getElementById("astrolabe-seal-label");k.textContent=i.grimoireOpen?h?"\u5408\u4E0A\u771F\u672C\u624B\u672D":"Close Grimoire":h?"\u5F00\u542F\u771F\u672C\u624B\u672D \xB7 \u6E90\u7801\u4E0E\u914D\u7F6E":"Open Code Grimoire";let N=document.getElementById("grimoire-drawer");if(N.classList.toggle("open",i.grimoireOpen),i.grimoireOpen){let K=new Set(b.leaks.flatMap(y=>y.chain.map(w=>w.file))),X=i.files.find(y=>y.path===i.activeFile)??i.files[0],z=b.stats.activeSurfaces.length>0?b.stats.activeSurfaces:["dotenv","dotenv-example","docker","github-actions"],Y=h?{dotenv:".env","dotenv-example":".example",docker:"Docker","github-actions":"CI",turborepo:"Turbo",cloud:"\u4E91\u7AEF"}:{dotenv:".env","dotenv-example":".example",docker:"Docker","github-actions":"CI",turborepo:"Turbo",cloud:"Cloud"},d=(y,w)=>y.surfaces[w].length>0?`<span class="seal-tag seal-verdigris">${h?"\u5DF2\u914D":"set"}</span>`:y.codeRefs.length===0||y.status==="typo"?'<span style="color:var(--parchment-muted);">\xB7</span>':y.hasFallbackInCode&&w!=="dotenv-example"?`<span style="color:var(--parchment-dim);">${h?"\u9ED8\u8BA4\u515C\u5E95":"default"}</span>`:`<button class="seal-tag seal-ochre" style="cursor:pointer;" data-gpatch-var="${ie(y.name)}" data-gpatch-surf="${w}">${h?"+ \u8865\u9F50":"+ patch"}</button>`,M=Z();N.innerHTML=`
+        <div class="grimoire-header">
+          <div>
+            <div class="grimoire-title">${h?"\u5BC6\u65AF\u5361\u6258\u5C3C\u514B\u771F\u672C\u624B\u672D":"MISKATONIC CODE GRIMOIRE"}</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--parchment-dim);margin-top:2px;">
+              ${ie(b.projectName)} \xB7 ${b.stats.filesScanned} ${h?"\u4EFD\u6E90\u7801":"files"} \xB7 ${h?"\u5B8C\u6574\u5EA6":"Integrity"} ${b.healthScore}/100 (${b.grade})
+            </div>
+          </div>
+          <button class="brass-btn" id="btn-close-grimoire">\u2715 ${h?"\u6536\u8D77":"Close"}</button>
+        </div>
+
+        <div class="grimoire-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${_e.map((y,w)=>`<button class="brass-btn ${i.activePresetId===y.id?"active":""}" data-gpreset="${y.id}">
+                  ${h?["\u6807\u672C\u4E00\uFF1A\u8840\u8089\u7206\u53D1 (3\u5904\u6CC4\u6F0F)","\u6807\u672C\u4E8C\uFF1ATurbo \u88F8\u5954","\u6807\u672C\u4E09\uFF1A\u7EAF\u51C0\u753B\u5377 (100/A+)"][w]:["Case I: Outbreak","Case II: Turbo","Case III: Pure (100/A+)"][w]}
+                </button>`).join("")}
+          </div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="g-gh-input" class="brass-input" style="width:185px;" placeholder="beibeifen/env-gaze/fixtures/nextjs-ai-saas" />
+            <button class="brass-btn" id="btn-g-gh">${h?"\u53EC\u5524 GitHub":"Fetch"}</button>
+          </div>
+        </div>
+
+        <div class="grimoire-tabs">
+          <button class="gtab-btn ${i.grimoireTab==="source"?"active":""}" data-gtab="source">
+            ${h?`\u771F\u672C\u6E90\u7801 (${i.files.length})`:`Source Files (${i.files.length})`}
+          </button>
+          <button class="gtab-btn ${i.grimoireTab==="matrix"?"active":""}" data-gtab="matrix">
+            ${h?`\u5168\u6808\u914D\u7F6E\u5BF9\u7167\u8868 (${b.matrix.length})`:`Config Ledger (${b.matrix.length})`}
+          </button>
+          <button class="gtab-btn ${i.grimoireTab==="export"?"active":""}" data-gtab="export">
+            ${h?"\u5BFC\u51FA Zod / .env.example":"Synthesize Zod / .env"}
+          </button>
+        </div>
+
+        <div class="grimoire-body">
+          ${i.grimoireTab==="source"?`<div style="padding:8px 14px;font-size:11.5px;color:var(--parchment-dim);border-bottom:1px solid rgba(156,124,76,0.14);background:rgba(12,14,15,0.8);">
+                  ${h?'\u8BD5\u7740\u5207\u5230\u300C\u7EAF\u51C0\u753B\u5377 (100/A+)\u300D\uFF0C\u7136\u540E\u5728\u4E0B\u65B9 "use client" \u7EC4\u4EF6\u91CC\u6572\u5165\u4E00\u884C process.env.SECRET_KEY \u2500\u2500 \u770B\u8840\u8089\u4E0E\u5DE8\u773C\u77AC\u95F4\u53CD\u6251\u541E\u566C\u5168\u5C4F\uFF01':'Try loading Case III (Pure 100/A+), then type `process.env.SECRET_KEY` inside a "use client" file below to watch flesh violently erupt across the screen!'}
+                </div>
+                <div class="grimoire-editor-split">
+                  <div class="grimoire-filelist">
+                    ${i.files.map(y=>{let w=y.path===X?.path,W=K.has(y.path);return`<div class="gfile-item ${w?"active":""}" data-gfile="${ie(y.path)}">
+                          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${ie(y.path)}">${ie(y.path)}</span>
+                          ${W?'<span style="color:#d9685f;font-size:10px;">\u25CF</span>':""}
+                        </div>`}).join("")}
+                  </div>
+                  <textarea id="grimoire-code-ta" class="grimoire-textarea" spellcheck="false">${ie(X?.content??"")}</textarea>
+                </div>`:i.grimoireTab==="matrix"?`<div style="overflow-x:auto;">
+                    <table class="ledger-table">
+                      <thead>
+                        <tr>
+                          <th>${h?"\u73AF\u5883\u53D8\u91CF":"Variable"}</th>
+                          <th>${h?"\u8FB9\u754C":"Scope"}</th>
+                          ${z.map(y=>`<th>${Y[y]}</th>`).join("")}
+                          <th>${h?"\u72B6\u6001":"State"}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${b.matrix.map(y=>{let w=y.isPublicPrefix?h?"\u516C\u5F00":"public":y.reachedByClient?`<span class="seal-tag seal-carmine">${h?"\u8D8A\u754C\u6CC4\u6F0F":"LEAKED"}</span>`:h?"\u670D\u52A1\u7AEF\u79C1\u6709":"server",W=y.status==="leak"?`<span class="seal-tag seal-carmine">${h?"\u8840\u8089\u7206\u53D1":"Breach"}</span>`:y.status==="typo"?`<span class="seal-tag seal-carmine">${h?`\u8BEF\u62FC\u2192${y.typoCandidate?.target??""}`:"Typo"}</span>`:y.status==="drift"?`<span class="seal-tag seal-ochre">${h?"\u914D\u7F6E\u5931\u914D":"Drift"}</span>`:y.status==="zombie"?`<span style="color:var(--parchment-muted);">${h?"\u96F6\u5F15\u7528\u50F5\u5C38":"Zombie"}</span>`:`<span class="seal-tag seal-verdigris">${h?"\u5C01\u5370\u5B8C\u597D":"Synced"}</span>`;return`<tr>
+                              <td style="color:#ebd8b5;font-weight:600;">${ie(y.name)}</td>
+                              <td>${w}</td>
+                              ${z.map(ae=>`<td>${d(y,ae)}</td>`).join("")}
+                              <td>${W}</td>
+                            </tr>`}).join("")}
+                      </tbody>
+                    </table>
+                  </div>`:`<div style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(156,124,76,0.16);flex-wrap:wrap;">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      ${[["example",".env.example"],["zod","Zod (env.ts)"],["t3","@t3-oss/env"],["markdown","Markdown"],["sarif","SARIF 2.1"]].map(([y,w])=>`<button class="brass-btn ${i.exportFormat===y?"active":""}" data-gexp="${y}">${w}</button>`).join("")}
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button class="brass-btn active" id="btn-g-copy">${h?"\u590D\u5236\u6587\u672C":"Copy"}</button>
+                      <button class="brass-btn" id="btn-g-dl">${h?"\u4E0B\u8F7D":"Download"}</button>
+                    </div>
+                  </div>
+                  <pre style="flex:1;padding:16px;background:var(--ledger-code);font-family:var(--font-mono);font-size:12px;line-height:1.6;color:#ded6c6;overflow:auto;">${ie(M.content)}</pre>`}
+        </div>
+      `}V()}function V(){let h=document.getElementById("top-dir-input");h?.addEventListener("change",()=>{h.files&&h.files.length>0&&S(h.files)}),document.getElementById("btn-top-outbreak")?.addEventListener("click",()=>{i.report.healthScore===100?R("nextjs-ai-saas"):p?.retriggerOutbreak()}),document.getElementById("btn-top-sound")?.addEventListener("click",()=>{i.soundEnabled=!i.soundEnabled,p?.setAudioEnabled(i.soundEnabled),$()}),document.getElementById("btn-top-lang")?.addEventListener("click",()=>{i.lang=i.lang==="zh"?"en":"zh",p?.updateReport(i.report,i.lang,!1),$()});let b=document.getElementById("btn-open-grimoire");b&&(b.onclick=()=>{i.grimoireOpen=!i.grimoireOpen,$()}),document.getElementById("btn-close-grimoire")?.addEventListener("click",()=>{i.grimoireOpen=!1,$()}),document.querySelectorAll("[data-gpreset]").forEach(E=>{E.addEventListener("click",()=>{let k=E.dataset.gpreset;k&&R(k)})});let O=document.getElementById("btn-g-gh"),C=document.getElementById("g-gh-input");O?.addEventListener("click",()=>{let E=C?.value.trim()||"beibeifen/env-gaze/fixtures/nextjs-ai-saas";I(E)}),C?.addEventListener("keydown",E=>{if(E.key==="Enter"){let k=C.value.trim()||"beibeifen/env-gaze/fixtures/nextjs-ai-saas";I(k)}}),document.querySelectorAll("[data-gtab]").forEach(E=>{E.addEventListener("click",()=>{let k=E.dataset.gtab;k&&(i.grimoireTab=k,$())})}),document.querySelectorAll("[data-gfile]").forEach(E=>{E.addEventListener("click",()=>{let k=E.dataset.gfile;k&&(i.activeFile=k,$())})});let D=document.getElementById("grimoire-code-ta");D?.addEventListener("input",()=>{let E=i.files.find(k=>k.path===i.activeFile);E&&(E.content=D.value,c!==void 0&&window.clearTimeout(c),c=window.setTimeout(()=>{i.report=$e(i.files,{projectName:i.projectName}),p?.updateReport(i.report,i.lang,!1);let k=document.querySelector(".placard-title");k&&(k.textContent=`ENV-GAZE  \xB7  ${i.report.projectName} (${i.report.healthScore}/${i.report.grade})`)},220))}),document.querySelectorAll("[data-gpatch-var]").forEach(E=>{E.addEventListener("click",()=>{let k=E.dataset.gpatchVar,N=E.dataset.gpatchSurf;k&&N&&re(i.files,k,N)&&A(i.lang==="zh"?`\u5DF2\u5C06 ${k} \u94ED\u523B\u8865\u9F50\u81F3 ${N}`:`Engraved ${k} into ${N}`,!1)})}),document.querySelectorAll("[data-gexp]").forEach(E=>{E.addEventListener("click",()=>{let k=E.dataset.gexp;k&&(i.exportFormat=k,$())})}),document.getElementById("btn-g-copy")?.addEventListener("click",()=>{let{content:E}=Z();navigator.clipboard.writeText(E).then(()=>{i.chronicleLine=i.lang==="zh"?"\u5951\u7EA6\u4EE3\u7801\u5DF2\u62D3\u5370\u81F3\u526A\u8D34\u677F":"Copied to clipboard",$()})}),document.getElementById("btn-g-dl")?.addEventListener("click",()=>{let{filename:E,content:k}=Z(),N=new Blob([k],{type:"text/plain;charset=utf-8"}),K=URL.createObjectURL(N),X=document.createElement("a");X.href=K,X.download=E.split("/").pop()??E,X.click(),URL.revokeObjectURL(K)})}$()}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",st):st();
+</script>
+</body>
+</html>

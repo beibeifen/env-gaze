@@ -1,0 +1,10 @@
+{
+  "name": "acme-ai-copilot",
+  "version": "0.4.0",
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "openai": "^4.77.0",
+    "stripe": "^17.5.0"
+  }
+}
